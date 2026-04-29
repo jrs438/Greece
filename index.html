@@ -1,0 +1,1588 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Greece · June 29 – July 5</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --aegean: #0d2b45;
+    --deep: #071a2c;
+    --sky: #1a5276;
+    --gold: #c9a96e;
+    --gold-light: #e8d5a3;
+    --white: #f5f0e8;
+    --cream: #faf6ef;
+    --text: #2c1810;
+    --muted: #7a6e65;
+    --sunset-1: #e8734a;
+    --sunset-2: #d4a04a;
+    --sunset-3: #8b3a8b;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Jost', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    position: relative;
+    height: 100vh;
+    min-height: 600px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background: var(--deep);
+  }
+
+  .hero-bg {
+    position: absolute; inset: 0;
+    background: 
+      radial-gradient(ellipse at 30% 60%, rgba(26,82,118,0.7) 0%, transparent 60%),
+      radial-gradient(ellipse at 70% 40%, rgba(139,58,139,0.3) 0%, transparent 50%),
+      radial-gradient(ellipse at 50% 80%, rgba(232,115,74,0.25) 0%, transparent 40%),
+      linear-gradient(170deg, #071a2c 0%, #0d2b45 40%, #1a3a5c 70%, #0d2b45 100%);
+  }
+
+  /* Caldera silhouette */
+  .caldera-svg {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    width: 100%;
+    opacity: 0.18;
+  }
+
+  /* Stars */
+  .stars {
+    position: absolute; inset: 0;
+    background-image:
+      radial-gradient(1px 1px at 10% 15%, rgba(255,255,255,0.8) 0%, transparent 100%),
+      radial-gradient(1px 1px at 25% 8%, rgba(255,255,255,0.6) 0%, transparent 100%),
+      radial-gradient(1.5px 1.5px at 40% 20%, rgba(255,255,255,0.9) 0%, transparent 100%),
+      radial-gradient(1px 1px at 55% 5%, rgba(255,255,255,0.7) 0%, transparent 100%),
+      radial-gradient(1px 1px at 70% 12%, rgba(255,255,255,0.5) 0%, transparent 100%),
+      radial-gradient(1.5px 1.5px at 85% 18%, rgba(255,255,255,0.8) 0%, transparent 100%),
+      radial-gradient(1px 1px at 15% 30%, rgba(255,255,255,0.4) 0%, transparent 100%),
+      radial-gradient(1px 1px at 90% 25%, rgba(255,255,255,0.6) 0%, transparent 100%),
+      radial-gradient(1px 1px at 60% 28%, rgba(255,255,255,0.5) 0%, transparent 100%),
+      radial-gradient(1px 1px at 35% 35%, rgba(255,255,255,0.3) 0%, transparent 100%);
+  }
+
+  /* Sunset glow at horizon */
+  .horizon-glow {
+    position: absolute;
+    bottom: 15%; left: 0; right: 0;
+    height: 200px;
+    background: linear-gradient(to top, 
+      rgba(232,115,74,0.35) 0%, 
+      rgba(212,160,74,0.2) 30%, 
+      transparent 100%);
+  }
+
+  .hero-content {
+    position: relative;
+    text-align: center;
+    padding: 0 24px;
+    animation: fadeUp 1.2s ease both;
+  }
+
+  .hero-eyebrow {
+    font-family: 'Jost', sans-serif;
+    font-weight: 300;
+    font-size: 11px;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 24px;
+  }
+
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(56px, 10vw, 110px);
+    font-weight: 300;
+    line-height: 0.9;
+    color: var(--white);
+    letter-spacing: -0.02em;
+    margin-bottom: 12px;
+  }
+
+  .hero-title em {
+    font-style: italic;
+    color: var(--gold-light);
+  }
+
+  .hero-subtitle {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: clamp(20px, 3vw, 28px);
+    font-weight: 300;
+    color: rgba(245,240,232,0.6);
+    margin-bottom: 48px;
+    letter-spacing: 0.05em;
+  }
+
+  .hero-dates {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    color: var(--gold);
+    font-size: 12px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    font-weight: 400;
+  }
+  .hero-dates .divider { width: 40px; height: 1px; background: var(--gold); opacity: 0.5; }
+
+  .scroll-hint {
+    position: absolute;
+    bottom: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    color: rgba(245,240,232,0.4);
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    animation: bounce 2s ease infinite;
+  }
+  .scroll-hint::after {
+    content: '';
+    width: 1px;
+    height: 40px;
+    background: linear-gradient(to bottom, rgba(201,169,110,0.6), transparent);
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes bounce {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(8px); }
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(7,26,44,0.97);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(201,169,110,0.15);
+    padding: 0 32px;
+  }
+  .nav-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 52px;
+  }
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 18px;
+    color: var(--gold-light);
+    font-weight: 300;
+  }
+  .nav-links {
+    display: flex;
+    gap: 32px;
+    list-style: none;
+  }
+  .nav-links a {
+    text-decoration: none;
+    color: rgba(245,240,232,0.55);
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    font-weight: 400;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+
+  /* ── SECTIONS ── */
+  .section {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 80px 32px;
+  }
+
+  .section-label {
+    font-size: 10px;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 500;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .section-label::after {
+    content: '';
+    flex: 1;
+    max-width: 60px;
+    height: 1px;
+    background: var(--gold);
+    opacity: 0.4;
+  }
+
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(36px, 5vw, 58px);
+    font-weight: 300;
+    line-height: 1.1;
+    color: var(--aegean);
+    margin-bottom: 48px;
+  }
+  .section-title em { font-style: italic; color: var(--sky); }
+
+  /* ── FLIGHTS STRIP ── */
+  .flights-strip {
+    background: var(--aegean);
+    padding: 40px 32px;
+  }
+  .flights-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  .flights-label {
+    font-size: 10px;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 500;
+    margin-bottom: 28px;
+  }
+  .flights-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2px;
+  }
+  .flight-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(201,169,110,0.15);
+    padding: 24px;
+    position: relative;
+    transition: background 0.2s;
+  }
+  .flight-card:hover { background: rgba(255,255,255,0.07); }
+  .flight-route {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 400;
+    color: var(--white);
+    margin-bottom: 8px;
+    letter-spacing: 0.05em;
+  }
+  .flight-num {
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 12px;
+  }
+  .flight-detail {
+    font-size: 13px;
+    color: rgba(245,240,232,0.55);
+    line-height: 1.7;
+  }
+
+  /* ── DAY CARDS ── */
+  .days-grid {
+    display: grid;
+    gap: 0;
+  }
+  .day-card {
+    display: grid;
+    grid-template-columns: 120px 1fr;
+    border-bottom: 1px solid rgba(13,43,69,0.1);
+    padding: 40px 0;
+    gap: 40px;
+    align-items: start;
+    transition: background 0.2s;
+  }
+  .day-card:hover { background: rgba(13,43,69,0.025); }
+
+  .day-date {
+    text-align: right;
+    padding-right: 40px;
+    border-right: 1px solid rgba(201,169,110,0.25);
+    position: sticky;
+    top: 72px;
+  }
+  .day-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 48px;
+    font-weight: 300;
+    color: var(--aegean);
+    line-height: 1;
+  }
+  .day-month {
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-top: 4px;
+  }
+  .day-weekday {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 4px;
+  }
+
+  .day-body { padding-left: 0; }
+  .day-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 26px;
+    font-weight: 400;
+    color: var(--aegean);
+    margin-bottom: 20px;
+  }
+  .day-title em { font-style: italic; }
+
+  .timeline {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+  .tl-item {
+    display: grid;
+    grid-template-columns: 90px 1fr;
+    gap: 16px;
+    padding: 14px 0;
+    border-bottom: 1px solid rgba(13,43,69,0.06);
+    align-items: start;
+  }
+  .tl-item:last-child { border-bottom: none; }
+  .tl-time {
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 500;
+    padding-top: 2px;
+  }
+  .tl-text {
+    font-size: 14px;
+    line-height: 1.65;
+    color: var(--text);
+  }
+  .tl-text strong { font-weight: 500; color: var(--aegean); }
+  .tl-text em { font-style: italic; color: var(--muted); font-size: 13px; }
+
+  /* Inline restaurant pill */
+  .rest-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(13,43,69,0.06);
+    border: 1px solid rgba(201,169,110,0.3);
+    border-radius: 2px;
+    padding: 3px 10px 3px 8px;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--aegean);
+    text-decoration: none;
+    margin: 3px 3px 3px 0;
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+  .rest-pill:hover {
+    background: var(--aegean);
+    color: var(--gold-light);
+    border-color: var(--aegean);
+  }
+  .rest-pill .dot { width: 5px; height: 5px; border-radius: 50%; background: var(--gold); flex-shrink: 0; }
+
+  /* Shabbat notice */
+  .shabbat-note {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    background: rgba(201,169,110,0.08);
+    border-left: 2px solid var(--gold);
+    padding: 12px 16px;
+    margin-top: 16px;
+    font-size: 13px;
+    color: var(--muted);
+    font-style: italic;
+  }
+
+  /* ── ACTIVITIES SECTION ── */
+  .activities-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 24px;
+    margin-top: 8px;
+  }
+  .activity-card {
+    border: 1px solid rgba(13,43,69,0.12);
+    overflow: hidden;
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+  .activity-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 48px rgba(13,43,69,0.12);
+  }
+  .activity-header {
+    background: var(--aegean);
+    padding: 28px 28px 20px;
+    position: relative;
+    overflow: hidden;
+  }
+  .activity-header::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at bottom right, rgba(201,169,110,0.2), transparent 60%);
+  }
+  .activity-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 64px;
+    font-weight: 300;
+    color: rgba(201,169,110,0.15);
+    line-height: 1;
+    position: absolute;
+    top: 8px;
+    right: 20px;
+  }
+  .activity-tag {
+    font-size: 9px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 10px;
+    font-weight: 500;
+  }
+  .activity-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 26px;
+    font-weight: 300;
+    color: var(--white);
+    line-height: 1.2;
+    position: relative;
+  }
+  .activity-body {
+    padding: 24px 28px 28px;
+    background: white;
+  }
+  .activity-desc {
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--muted);
+    margin-bottom: 20px;
+  }
+  .activity-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 20px;
+  }
+  .meta-chip {
+    font-size: 11px;
+    background: var(--cream);
+    border: 1px solid rgba(13,43,69,0.1);
+    padding: 4px 12px;
+    color: var(--muted);
+    letter-spacing: 0.05em;
+  }
+  .book-btn {
+    display: inline-block;
+    background: var(--aegean);
+    color: var(--gold-light);
+    text-decoration: none;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    padding: 12px 24px;
+    transition: background 0.2s;
+    font-weight: 500;
+  }
+  .book-btn:hover { background: var(--sky); }
+  .book-btn.secondary {
+    background: transparent;
+    border: 1px solid var(--aegean);
+    color: var(--aegean);
+    margin-left: 8px;
+  }
+  .book-btn.secondary:hover { background: var(--aegean); color: var(--gold-light); }
+
+  /* ── RESTAURANTS ── */
+  .rest-section-bg {
+    background: var(--deep);
+    padding: 80px 32px;
+  }
+  .rest-section-bg .section-title { color: var(--white); }
+  .rest-section-bg .section-title em { color: var(--gold-light); }
+  .rest-section-bg .section-label { color: var(--gold); }
+
+  .rest-city-label {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 32px;
+    font-weight: 300;
+    font-style: italic;
+    color: var(--gold-light);
+    margin-bottom: 24px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid rgba(201,169,110,0.2);
+    margin-top: 48px;
+  }
+  .rest-city-label:first-of-type { margin-top: 0; }
+
+  .rest-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 16px;
+  }
+  .rest-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(201,169,110,0.12);
+    padding: 24px;
+    transition: background 0.2s, border-color 0.2s;
+    text-decoration: none;
+    display: block;
+    color: inherit;
+  }
+  .rest-card:hover {
+    background: rgba(255,255,255,0.08);
+    border-color: rgba(201,169,110,0.35);
+  }
+  .rest-card-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 400;
+    color: var(--white);
+    margin-bottom: 6px;
+  }
+  .rest-card-type {
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 12px;
+    font-weight: 500;
+  }
+  .rest-card-desc {
+    font-size: 13px;
+    line-height: 1.65;
+    color: rgba(245,240,232,0.5);
+    margin-bottom: 16px;
+  }
+  .rest-card-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .rest-tag {
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    padding: 3px 8px;
+    border: 1px solid rgba(201,169,110,0.2);
+    color: rgba(245,240,232,0.4);
+  }
+  .rest-price {
+    font-size: 13px;
+    color: var(--gold);
+    margin-top: 12px;
+    font-weight: 300;
+  }
+  .rest-card-link {
+    font-size: 11px;
+    color: var(--gold);
+    letter-spacing: 0.1em;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 14px;
+    border-bottom: 1px solid rgba(201,169,110,0.3);
+    padding-bottom: 2px;
+    transition: border-color 0.2s;
+  }
+  .rest-card-link:hover { border-color: var(--gold); }
+
+  /* ── HOTELS ── */
+  .hotels-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 24px;
+    margin-top: 8px;
+  }
+  .hotel-card {
+    border: 1px solid rgba(13,43,69,0.12);
+    overflow: hidden;
+    background: white;
+  }
+  .hotel-banner {
+    height: 120px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hotel-banner-athens {
+    background: linear-gradient(135deg, #0d2b45 0%, #1a5276 50%, #2e86c1 100%);
+  }
+  .hotel-banner-santorini {
+    background: linear-gradient(135deg, #e8734a 0%, #d4a04a 40%, #8b3a8b 100%);
+  }
+  .hotel-banner::after {
+    content: attr(data-city);
+    position: absolute;
+    bottom: 16px; left: 20px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 32px;
+    font-weight: 300;
+    font-style: italic;
+    color: rgba(255,255,255,0.9);
+  }
+  .hotel-body { padding: 24px; }
+  .hotel-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 400;
+    color: var(--aegean);
+    margin-bottom: 4px;
+  }
+  .hotel-collection {
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 12px;
+  }
+  .hotel-desc {
+    font-size: 13px;
+    line-height: 1.65;
+    color: var(--muted);
+    margin-bottom: 16px;
+  }
+  .hotel-dates {
+    font-size: 12px;
+    color: var(--aegean);
+    letter-spacing: 0.1em;
+    font-weight: 500;
+    padding: 8px 12px;
+    background: var(--cream);
+    border-left: 2px solid var(--gold);
+  }
+
+  /* ── TIPS ── */
+  .tips-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 16px;
+  }
+  .tip-card {
+    padding: 24px;
+    border: 1px solid rgba(13,43,69,0.1);
+    background: white;
+  }
+  .tip-icon {
+    font-size: 24px;
+    margin-bottom: 12px;
+  }
+  .tip-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    color: var(--aegean);
+    margin-bottom: 8px;
+  }
+  .tip-text {
+    font-size: 13px;
+    line-height: 1.65;
+    color: var(--muted);
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--deep);
+    padding: 40px 32px;
+    text-align: center;
+  }
+  .footer-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px;
+    font-style: italic;
+    font-weight: 300;
+    color: var(--gold-light);
+    margin-bottom: 8px;
+  }
+  .footer-sub {
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(245,240,232,0.3);
+  }
+
+  /* ── DIVIDER ── */
+  .gold-divider {
+    width: 60px;
+    height: 1px;
+    background: var(--gold);
+    opacity: 0.4;
+    margin: 0 auto 48px;
+  }
+
+  /* ── FLOATING TOC ── */
+  .toc {
+    position: fixed;
+    right: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 200;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    align-items: flex-end;
+  }
+  .toc-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    text-decoration: none;
+  }
+  .toc-label {
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(13,43,69,0.5);
+    font-weight: 500;
+    opacity: 0;
+    transform: translateX(6px);
+    transition: opacity 0.2s, transform 0.2s, color 0.2s;
+    white-space: nowrap;
+    background: rgba(250,246,239,0.95);
+    padding: 3px 8px;
+    border-radius: 2px;
+    pointer-events: none;
+  }
+  .toc-item:hover .toc-label,
+  .toc-item.active .toc-label {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  .toc-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    border: 1.5px solid rgba(13,43,69,0.3);
+    background: transparent;
+    transition: background 0.2s, border-color 0.2s, transform 0.2s;
+    flex-shrink: 0;
+  }
+  .toc-item:hover .toc-dot,
+  .toc-item.active .toc-dot {
+    background: var(--gold);
+    border-color: var(--gold);
+    transform: scale(1.3);
+  }
+
+  /* Activity pill - same style as rest-pill but different accent */
+  .act-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(26,82,118,0.07);
+    border: 1px solid rgba(26,82,118,0.25);
+    border-radius: 2px;
+    padding: 3px 10px 3px 8px;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--sky);
+    text-decoration: none;
+    margin: 3px 3px 3px 0;
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+  .act-pill:hover {
+    background: var(--sky);
+    color: var(--gold-light);
+    border-color: var(--sky);
+  }
+  .act-pill .dot { width: 5px; height: 5px; border-radius: 50%; background: var(--sky); flex-shrink: 0; }
+  .act-pill:hover .dot { background: var(--gold-light); }
+
+  /* ── RESPONSIVE / MOBILE ── */
+  @media (max-width: 768px) {
+    .section { padding: 56px 20px; }
+    .flights-strip { padding: 32px 20px; }
+    .rest-section-bg { padding: 56px 20px; }
+    .toc { display: none; }
+    .nav-links { display: none; }
+    nav { padding: 0 20px; }
+
+    /* Mobile nav becomes scrollable pill row */
+    .mobile-nav {
+      display: flex !important;
+      overflow-x: auto;
+      gap: 0;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+    .mobile-nav::-webkit-scrollbar { display: none; }
+    .mobile-nav a {
+      display: block;
+      white-space: nowrap;
+      text-decoration: none;
+      color: rgba(245,240,232,0.55);
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      font-weight: 400;
+      padding: 0 14px;
+      height: 52px;
+      line-height: 52px;
+      transition: color 0.2s;
+      border-bottom: 2px solid transparent;
+    }
+    .mobile-nav a:hover { color: var(--gold); border-bottom-color: var(--gold); }
+    .mobile-nav a.active { color: var(--gold); border-bottom-color: var(--gold); }
+
+    .day-card {
+      grid-template-columns: 1fr;
+      gap: 0;
+      padding: 32px 0;
+    }
+    .day-date {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      text-align: left;
+      padding-right: 0;
+      border-right: none;
+      border-bottom: 1px solid rgba(201,169,110,0.25);
+      padding-bottom: 14px;
+      margin-bottom: 20px;
+      position: static;
+    }
+    .day-num { font-size: 36px; }
+    .day-month, .day-weekday { margin-top: 0; }
+
+    .tl-item {
+      grid-template-columns: 70px 1fr;
+      gap: 10px;
+    }
+    .tl-time { font-size: 9px; }
+
+    .activities-grid { grid-template-columns: 1fr; }
+    .hotels-grid { grid-template-columns: 1fr; }
+    .rest-grid { grid-template-columns: 1fr; }
+    .tips-grid { grid-template-columns: 1fr 1fr; }
+    .flights-grid { grid-template-columns: 1fr; gap: 8px; }
+
+    .book-btn { display: block; text-align: center; margin-bottom: 8px; }
+    .book-btn.secondary { margin-left: 0; }
+
+    .hero-dates { flex-wrap: wrap; gap: 10px; }
+    .hero-dates .divider { display: none; }
+
+    .section-title { margin-bottom: 32px; }
+  }
+
+  @media (max-width: 480px) {
+    .tips-grid { grid-template-columns: 1fr; }
+    .rest-pill, .act-pill { font-size: 11px; }
+  }
+
+  /* Show TOC only on desktop */
+  @media (min-width: 769px) {
+    .mobile-nav { display: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<!-- FLOATING TOC -->
+<nav class="toc" aria-label="Page sections">
+  <a href="#flights" class="toc-item" data-section="flights"><span class="toc-label">Flights</span><span class="toc-dot"></span></a>
+  <a href="#athens" class="toc-item" data-section="athens"><span class="toc-label">Athens</span><span class="toc-dot"></span></a>
+  <a href="#santorini" class="toc-item" data-section="santorini"><span class="toc-label">Santorini</span><span class="toc-dot"></span></a>
+  <a href="#activities" class="toc-item" data-section="activities"><span class="toc-label">Activities</span><span class="toc-dot"></span></a>
+  <a href="#restaurants" class="toc-item" data-section="restaurants"><span class="toc-label">Restaurants</span><span class="toc-dot"></span></a>
+  <a href="#hotels" class="toc-item" data-section="hotels"><span class="toc-label">Hotels</span><span class="toc-dot"></span></a>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="hero-bg"></div>
+  <div class="stars"></div>
+  <div class="horizon-glow"></div>
+  <svg class="caldera-svg" viewBox="0 0 1440 200" preserveAspectRatio="none">
+    <path d="M0,200 L0,160 C50,160 80,140 120,130 C160,120 200,125 240,118 C280,110 300,95 340,90 C380,85 410,92 450,88 C490,84 510,70 540,65 C570,60 590,68 620,60 C650,52 665,38 690,35 C715,32 730,45 755,42 C780,38 790,25 815,22 C840,18 858,30 880,28 C902,25 912,12 935,10 C958,8 970,20 995,22 C1020,24 1035,15 1060,18 C1085,20 1095,35 1120,38 C1145,40 1158,30 1185,35 C1212,40 1225,55 1255,58 C1285,60 1310,50 1340,55 C1370,60 1400,75 1440,80 L1440,200 Z" fill="rgba(201,169,110,0.8)"/>
+    <!-- White cubic domes -->
+    <ellipse cx="690" cy="35" rx="12" ry="8" fill="white"/>
+    <ellipse cx="755" cy="42" rx="10" ry="7" fill="white"/>
+    <ellipse cx="815" cy="22" rx="14" ry="9" fill="white"/>
+    <ellipse cx="880" cy="28" rx="11" ry="7" fill="white"/>
+    <ellipse cx="935" cy="10" rx="16" ry="10" fill="white"/>
+    <ellipse cx="995" cy="22" rx="12" ry="8" fill="white"/>
+    <ellipse cx="1060" cy="18" rx="13" ry="8" fill="white"/>
+  </svg>
+  <div class="hero-content">
+    <div class="hero-eyebrow">A Romantic Journey · June – July 2025</div>
+    <h1 class="hero-title">Athens<br><em>&amp; Santorini</em></h1>
+    <p class="hero-subtitle">Seven days between ancient wonder and caldera light</p>
+    <div class="hero-dates">
+      <span>June 29</span>
+      <div class="divider"></div>
+      <span>Athens</span>
+      <div class="divider"></div>
+      <span>Santorini</span>
+      <div class="divider"></div>
+      <span>July 5</span>
+    </div>
+  </div>
+  <div class="scroll-hint">Scroll</div>
+</section>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <div class="nav-logo">Greece, 2025</div>
+    <ul class="nav-links">
+      <li><a href="#flights">Flights</a></li>
+      <li><a href="#athens">Athens</a></li>
+      <li><a href="#santorini">Santorini</a></li>
+      <li><a href="#activities">Activities</a></li>
+      <li><a href="#restaurants">Restaurants</a></li>
+      <li><a href="#hotels">Hotels</a></li>
+    </ul>
+  </div>
+  <div class="mobile-nav" style="display:none">
+    <a href="#flights">Flights</a>
+    <a href="#athens">Athens</a>
+    <a href="#santorini">Santorini</a>
+    <a href="#activities">Activities</a>
+    <a href="#restaurants">Restaurants</a>
+    <a href="#hotels">Hotels</a>
+    <a href="#tips">Tips</a>
+  </div>
+</nav>
+
+<!-- FLIGHTS -->
+<div class="flights-strip" id="flights">
+  <div class="flights-inner">
+    <div class="flights-label">✈ Flight Plan</div>
+    <div class="flights-grid">
+      <div class="flight-card">
+        <div class="flight-num">UA 124</div>
+        <div class="flight-route">EWR → ATH</div>
+        <div class="flight-detail">Departs June 28<br>Arrives Athens · June 29, 8:10 am</div>
+      </div>
+      <div class="flight-card">
+        <div class="flight-num">A3 348</div>
+        <div class="flight-route">ATH → JTR</div>
+        <div class="flight-detail">Departs July 1 · 7:50 am<br>Arrives Santorini · 8:40 am</div>
+      </div>
+      <div class="flight-card">
+        <div class="flight-num">A3 351 + Connection</div>
+        <div class="flight-route">JTR → ATH → EWR</div>
+        <div class="flight-detail">Departs Santorini · July 5, 6:00 am<br>Via Athens · Return to Newark</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ATHENS ITINERARY -->
+<section class="section" id="athens">
+  <div class="section-label">Part One</div>
+  <h2 class="section-title">Athens,<br><em>June 29 – 30</em></h2>
+
+  <div class="days-grid">
+
+    <!-- Day 1 -->
+    <div class="day-card">
+      <div class="day-date">
+        <div class="day-num">29</div>
+        <div class="day-month">June</div>
+        <div class="day-weekday">Sunday</div>
+      </div>
+      <div class="day-body">
+        <div class="day-title">Arrival Day — <em>Ease Into the Ancient City</em></div>
+        <ul class="timeline">
+          <li class="tl-item">
+            <span class="tl-time">~10 am</span>
+            <span class="tl-text"><strong>Check in at Academias Hotel.</strong> Drop bags — room may not be ready. Freshen up and head straight out while the morning is still cool.</span>
+          </li>
+          <li class="tl-item">
+            <span class="tl-time">Morning</span>
+            <span class="tl-text"><strong>Monastiraki.</strong> Ten-minute walk from your hotel. Wander the bazaar, find a café, let the city wash over you. No agenda.</span>
+          </li>
+          <li class="tl-item">
+            <span class="tl-time">Late Morning</span>
+            <span class="tl-text"><strong>Acropolis &amp; Parthenon.</strong> Go before the midday heat peaks. Budget 2–2.5 hours. Pre-book timed entry — lines in July are 45–120 min without a ticket.
+              <br><br>
+              <a href="https://www.viator.com/tours/Athens/Athens-All-Included-Acropolis-and-Museum-In-a-Cultural-Guided-Walking-Tour/d496-51192P6" target="_blank" class="act-pill"><span class="dot"></span>Guided Tour + Entry · Viator</a>
+              <a href="https://hhticket.gr" target="_blank" class="act-pill"><span class="dot"></span>Official Gov't Tickets</a>
+            </span>
+          </li>
+          <li class="tl-item">
+            <span class="tl-time">Lunch</span>
+            <span class="tl-text">
+              Lunch near the Acropolis — a few good options:
+              <br><br>
+              <a href="https://maps.google.com/?cid=ChIJ93ue1Bu9oRQRm3HBgRcl5Eo" target="_blank" class="rest-pill"><span class="dot"></span>Strofi</a>
+              <a href="https://maps.google.com/?q=Kuzina+Athens" target="_blank" class="rest-pill"><span class="dot"></span>Kuzina</a>
+              <a href="https://maps.google.com/?cid=ChIJc08U3T29oRQRpdSvA2fc56A" target="_blank" class="rest-pill"><span class="dot"></span>Avocado Athens</a>
+            </span>
+          </li>
+          <li class="tl-item">
+            <span class="tl-time">Afternoon</span>
+            <span class="tl-text"><strong>Acropolis Museum.</strong> World-class, air conditioned, perfect for jet lag. ~1.5 hours. Just below the rock — easy walk from the site.</span>
+          </li>
+          <li class="tl-item">
+            <span class="tl-time">Evening</span>
+            <span class="tl-text"><strong>Rooftop at Academias Hotel</strong> has Acropolis views — perfect for a relaxed first night. Or head back to Monastiraki for dinner.</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Day 2 -->
+    <div class="day-card">
+      <div class="day-date">
+        <div class="day-num">30</div>
+        <div class="day-month">June</div>
+        <div class="day-weekday">Monday</div>
+      </div>
+      <div class="day-body">
+        <div class="day-title">Full Day — <em>The Old City</em></div>
+        <ul class="timeline">
+          <li class="tl-item">
+            <span class="tl-time">Morning</span>
+            <span class="tl-text"><strong>Ancient Agora.</strong> The old Athenian marketplace below the Acropolis — beautiful, less crowded, historically rich. ~1.5 hours. <em>Note: as of April 2025 the old combo ticket is discontinued — purchase separately.</em></span>
+          </li>
+          <li class="tl-item">
+            <span class="tl-time">Mid-Morning</span>
+            <span class="tl-text"><strong>Plaka neighborhood</strong> stroll. Athens's oldest district — narrow marble lanes, bougainvillea, no agenda needed. End at a café.</span>
+          </li>
+          <li class="tl-item">
+            <span class="tl-time">Lunch</span>
+            <span class="tl-text">
+              Lunch in Monastiraki or Plaka:
+              <br><br>
+              <a href="https://maps.google.com/?cid=ChIJ1ySaMjy9oRQRwY8k28VGqWM" target="_blank" class="rest-pill"><span class="dot"></span>Tzitzikas &amp; Mermigas</a>
+              <a href="https://maps.google.com/?cid=ChIJc08U3T29oRQRpdSvA2fc56A" target="_blank" class="rest-pill"><span class="dot"></span>Avocado Athens</a>
+              <a href="https://maps.google.com/?q=falafel+monastiraki+athens" target="_blank" class="rest-pill"><span class="dot"></span>Monastiraki Falafel</a>
+            </span>
+          </li>
+          <li class="tl-item">
+            <span class="tl-time">Afternoon</span>
+            <span class="tl-text"><strong>Syntagma Square + Changing of the Guard</strong> (every hour on the hour). Then explore <strong>Kolonaki</strong> — the upscale neighborhood your hotel is in. Café, window shopping.</span>
+          </li>
+          <li class="tl-item">
+            <span class="tl-time">Evening</span>
+            <span class="tl-text">
+              Dinner in Kolonaki or Monastiraki. Early night — <strong>7:50am flight to Santorini tomorrow.</strong>
+              <br><br>
+              <a href="https://maps.google.com/?cid=ChIJ93ue1Bu9oRQRm3HBgRcl5Eo" target="_blank" class="rest-pill"><span class="dot"></span>Strofi</a>
+              <a href="https://maps.google.com/?cid=ChIJIwPiupS7oRQRNFrkgjuleYY" target="_blank" class="rest-pill"><span class="dot"></span>Kuzina</a>
+              <a href="https://maps.google.com/?cid=ChIJ1ySaMjy9oRQRwY8k28VGqWM" target="_blank" class="rest-pill"><span class="dot"></span>Tzitzikas &amp; Mermigas</a>
+            </span>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- SANTORINI ITINERARY -->
+<section class="section" id="santorini" style="padding-top: 0;">
+  <div class="section-label">Part Two</div>
+  <h2 class="section-title">Santorini,<br><em>July 1 – 4</em></h2>
+
+  <div class="days-grid">
+
+    <!-- July 1 -->
+    <div class="day-card">
+      <div class="day-date">
+        <div class="day-num">1</div>
+        <div class="day-month">July</div>
+        <div class="day-weekday">Tuesday</div>
+      </div>
+      <div class="day-body">
+        <div class="day-title">Arrival in <em>Oia</em></div>
+        <ul class="timeline">
+          <li class="tl-item">
+            <span class="tl-time">8:40 am</span>
+            <span class="tl-text"><strong>Land at Santorini Airport (JTR).</strong> Transfer to Domes Novos, Tholos — near Oia. ~30 min drive.</span>
+          </li>
+          <li class="tl-item">
+            <span class="tl-time">Morning</span>
+            <span class="tl-text"><strong>Caldera Hike: Fira to Oia.</strong> You're in by 9am — perfect timing. Start in Fira, walk the caldera rim north to Oia. 3–4 hours. Breathtaking the entire way. <em>No booking needed — just walk.</em></span>
+          </li>
+          <li class="tl-item">
+            <span class="tl-time">Lunch</span>
+            <span class="tl-text">
+              Arrive in Oia hungry — you've earned it:
+              <br><br>
+              <a href="https://maps.google.com/?cid=ChIJB2D9AoDLmRQRd5zE5RIeY4o" target="_blank" class="rest-pill"><span class="dot"></span>Pitogyros</a>
+              <a href="https://maps.google.com/?cid=ChIJnx7pFIDLmRQRyCcRRlJ0GPA" target="_blank" class="rest-pill"><span class="dot"></span>1800-Floga</a>
+            </span>
+          </li>
+          <li class="tl-item">
+            <span class="tl-time">Afternoon</span>
+            <span class="tl-text">Settle into Domes Novos. Pool, spa, decompress.</span>
+          </li>
+          <li class="tl-item">
+            <span class="tl-time">Sunset</span>
+            <span class="tl-text"><strong>Oia village at golden hour.</strong> Arrive early for a caldera-view bar spot. Watch the famous sunset — you're steps from the best vantage point on the island.</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- July 2 -->
+    <div class="day-card">
+      <div class="day-date">
+        <div class="day-num">2</div>
+        <div class="day-month">July</div>
+        <div class="day-weekday">Wednesday</div>
+      </div>
+      <div class="day-body">
+        <div class="day-title"><em>Catamaran Day</em></div>
+        <ul class="timeline">
+          <li class="tl-item">
+            <span class="tl-time">Morning</span>
+            <span class="tl-text">Leisurely breakfast at Domes Novos. Private pool morning before the cruise.</span>
+          </li>
+          <li class="tl-item">
+            <span class="tl-time">Afternoon</span>
+            <span class="tl-text"><strong>Sunset Catamaran Cruise.</strong> Half-day sailing — caldera, hot springs, Red &amp; White Beaches, snorkeling, BBQ, local wine. Ends with the sunset from the water.
+              <br><br>
+              <a href="https://www.viator.com/tours/Santorini/Santorini-Lagoon-560-Sunset-Tour-with-BBQ-and-Drinks/d959-7207P3" target="_blank" class="act-pill"><span class="dot"></span>Sunset Cruise (1,300+ reviews)</a>
+              <a href="https://www.viator.com/tours/Santorini/Exclusive/d959-280218P1" target="_blank" class="act-pill"><span class="dot"></span>Semi-Private Option</a>
+            </span>
+          </li>
+          <li class="tl-item">
+            <span class="tl-time">Dinner</span>
+            <span class="tl-text">
+              Splurge dinner — the night calls for it:
+              <br><br>
+              <a href="https://maps.google.com/?cid=ChIJL3_uDoDLmRQR1WeebhTH6h4" target="_blank" class="rest-pill"><span class="dot"></span>Lauda Restaurant</a>
+              <a href="https://maps.google.com/?cid=ChIJX8E34kPPmRQRuP0FvNTwPMg" target="_blank" class="rest-pill"><span class="dot"></span>Selene</a>
+              <br>
+              <a href="tel:+302286186696" class="act-pill" style="margin-top:6px"><span class="dot"></span>Reserve Lauda: +30 2286 186696</a>
+            </span>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- July 3 -->
+    <div class="day-card">
+      <div class="day-date">
+        <div class="day-num">3</div>
+        <div class="day-month">July</div>
+        <div class="day-weekday">Thursday</div>
+      </div>
+      <div class="day-body">
+        <div class="day-title">Explore &amp; <em>Shabbat Eve</em></div>
+        <ul class="timeline">
+          <li class="tl-item">
+            <span class="tl-time">Morning</span>
+            <span class="tl-text"><strong>Akrotiri Archaeological Site.</strong> Bronze Age Minoan city preserved under volcanic ash — the "Pompeii of the Aegean." Stunning, and cool indoors. ~2 hours.</span>
+          </li>
+          <li class="tl-item">
+            <span class="tl-time">Lunch</span>
+            <span class="tl-text">
+              <a href="https://maps.google.com/?cid=ChIJB2D9AoDLmRQRd5zE5RIeY4o" target="_blank" class="rest-pill"><span class="dot"></span>Pitogyros</a>
+              <a href="https://maps.google.com/?cid=ChIJnx7pFIDLmRQRyCcRRlJ0GPA" target="_blank" class="rest-pill"><span class="dot"></span>1800-Floga</a>
+            </span>
+          </li>
+          <li class="tl-item">
+            <span class="tl-time">Afternoon</span>
+            <span class="tl-text">Spa at Domes Novos. This is a good afternoon for it before Shabbat.</span>
+          </li>
+          <li class="tl-item">
+            <span class="tl-time">~8:30 pm</span>
+            <span class="tl-text"><strong>Shabbat begins at sunset.</strong> Plan dinner before or arrange hotel dining.</span>
+          </li>
+        </ul>
+        <div class="shabbat-note">☽ Shabbat begins Friday July 4 at ~8:30pm Santorini time. Plan a restful day — hotel pool, spa, leisurely meals.</div>
+      </div>
+    </div>
+
+    <!-- July 4 -->
+    <div class="day-card">
+      <div class="day-date">
+        <div class="day-num">4</div>
+        <div class="day-month">July</div>
+        <div class="day-weekday">Friday</div>
+      </div>
+      <div class="day-body">
+        <div class="day-title"><em>Shabbat</em> — Rest &amp; the Caldera</div>
+        <ul class="timeline">
+          <li class="tl-item">
+            <span class="tl-time">All Day</span>
+            <span class="tl-text"><strong>Hotel day.</strong> Private pool, Domes Novos spa, caldera views. Leisurely breakfast, room service, unhurried walks around Oia.</span>
+          </li>
+          <li class="tl-item">
+            <span class="tl-time">Evening</span>
+            <span class="tl-text">Early, relaxed dinner at the hotel or in Oia village. <em>Tomorrow's flight is 6:00am — set an alarm for 3:30–4:00am and arrange an early checkout and transfer tonight.</em></span>
+          </li>
+        </ul>
+        <div class="shabbat-note">✈ July 5 departure is 6:00am. Ask Domes Novos about predawn transfer to the airport — arrange this in advance. Shabbat ends at nightfall July 5.</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ACTIVITIES TO BOOK -->
+<section class="section" id="activities" style="background: var(--cream); padding-top: 0;">
+  <div class="section-label">Book in Advance</div>
+  <h2 class="section-title">Activities &amp;<br><em>Experiences</em></h2>
+
+  <div class="activities-grid">
+
+    <div class="activity-card">
+      <div class="activity-header">
+        <div class="activity-num">01</div>
+        <div class="activity-tag">Athens · Priority</div>
+        <div class="activity-title">Acropolis Timed Entry + Walking Tour</div>
+      </div>
+      <div class="activity-body">
+        <p class="activity-desc">In July, walk-up waits are 45–120 minutes. There are no true "skip the line" tickets — but pre-booking a timed entry slot gets you to the gate in ~15–20 min. Consider adding a guided walking tour for the historical depth.</p>
+        <div class="activity-meta">
+          <span class="meta-chip">~2.5 hours</span>
+          <span class="meta-chip">Timed entry required</span>
+          <span class="meta-chip">€30/person</span>
+          <span class="meta-chip">Book immediately</span>
+        </div>
+        <a href="https://www.viator.com/tours/Athens/Athens-All-Included-Acropolis-and-Museum-In-a-Cultural-Guided-Walking-Tour/d496-51192P6" target="_blank" class="book-btn">Book on Viator ↗</a>
+        <a href="https://hhticket.gr" target="_blank" class="book-btn secondary">Official Gov't Tickets ↗</a>
+      </div>
+    </div>
+
+    <div class="activity-card">
+      <div class="activity-header" style="background: linear-gradient(135deg, #1a3a5c 0%, #0d5c8a 100%);">
+        <div class="activity-num">02</div>
+        <div class="activity-tag">Athens · Optional</div>
+        <div class="activity-title">Acropolis Museum Skip-the-Line</div>
+      </div>
+      <div class="activity-body">
+        <p class="activity-desc">The museum is separately ticketed since April 2025. Pre-booking saves the queue. Consider an audio guide or combo ticket that covers multiple Athens museums.</p>
+        <div class="activity-meta">
+          <span class="meta-chip">~1.5 hours</span>
+          <span class="meta-chip">Air conditioned</span>
+          <span class="meta-chip">~€15/person</span>
+        </div>
+        <a href="https://www.viator.com/tours/Athens/Acropolis-Museum-Entrance-Ticket/d496-47431P1" target="_blank" class="book-btn">Book on Viator ↗</a>
+      </div>
+    </div>
+
+    <div class="activity-card">
+      <div class="activity-header" style="background: linear-gradient(135deg, #8b3a8b 0%, #d4a04a 100%);">
+        <div class="activity-num">03</div>
+        <div class="activity-tag">Santorini · Highly Recommended</div>
+        <div class="activity-title">Sunset Catamaran Cruise</div>
+      </div>
+      <div class="activity-body">
+        <p class="activity-desc">Half-day sailing around the caldera — hot springs, Red Beach, White Beach, snorkeling, onboard BBQ, local wine, sunset from the water. July cruises sell out weeks ahead. The most romantic thing you can do on the island.</p>
+        <div class="activity-meta">
+          <span class="meta-chip">~5 hours</span>
+          <span class="meta-chip">Hotel pickup included</span>
+          <span class="meta-chip">BBQ + open bar</span>
+          <span class="meta-chip">Free cancellation</span>
+        </div>
+        <a href="https://www.viator.com/tours/Santorini/Santorini-Lagoon-560-Sunset-Tour-with-BBQ-and-Drinks/d959-7207P3" target="_blank" class="book-btn">Sunset Cruise (1,300+ reviews) ↗</a>
+        <a href="https://www.viator.com/tours/Santorini/Exclusive/d959-280218P1" target="_blank" class="book-btn secondary" style="display:block; margin: 8px 0 0 0;">Semi-Private Option ↗</a>
+      </div>
+    </div>
+
+    <div class="activity-card">
+      <div class="activity-header" style="background: linear-gradient(135deg, #1a5276 0%, #e8734a 100%);">
+        <div class="activity-num">04</div>
+        <div class="activity-tag">Santorini · Splurge</div>
+        <div class="activity-title">Lauda Chef's Table Experience</div>
+      </div>
+      <div class="activity-body">
+        <p class="activity-desc">The 10-course chef's table with direct caldera views is one of the finest dining experiences in Greece. Unobstructed views of the caldera, Michelin-quality cuisine, outstanding wine pairing. Reserve well in advance — this fills months out in summer.</p>
+        <div class="activity-meta">
+          <span class="meta-chip">~3 hours</span>
+          <span class="meta-chip">10 courses + wine pairing</span>
+          <span class="meta-chip">€175+/person</span>
+          <span class="meta-chip">Reserve now</span>
+        </div>
+        <a href="tel:+302286186696" class="book-btn">Call to Reserve: +30 2286 186696</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- RESTAURANTS -->
+<div class="rest-section-bg" id="restaurants">
+  <div style="max-width: 1100px; margin: 0 auto;">
+    <div class="section-label" style="color: var(--gold);">Dining Guide</div>
+    <h2 class="section-title" style="color: var(--white);">Where to Eat —<br><em>Athens &amp; Santorini</em></h2>
+    <p style="color: rgba(245,240,232,0.5); font-size: 13px; margin-top: -32px; margin-bottom: 48px; line-height: 1.7; max-width: 560px;">All recommendations are kosher-safe (vegetarian or fish — no meat at non-kosher restaurants). Strong vegetarian options throughout for your wife. Fish dishes noted where available for you.</p>
+    <div class="gold-divider" style="margin: 0 0 48px;"></div>
+
+    <div class="rest-city-label">Athens</div>
+    <div class="rest-grid">
+
+      <a href="https://maps.google.com/?cid=ChIJ93ue1Bu9oRQRm3HBgRcl5Eo" target="_blank" class="rest-card">
+        <div class="rest-card-name">Strofi</div>
+        <div class="rest-card-type">Classic Greek · Rooftop · Acropolis Views</div>
+        <div class="rest-card-desc">Iconic rooftop terrace with Acropolis views. Excellent Greek mezze and fresh fish. Strong vegetarian starters — dakos, grilled halloumi, spanakopita. The view alone is worth it.</div>
+        <div class="rest-card-tags">
+          <span class="rest-tag">Vegetarian options</span>
+          <span class="rest-tag">Fresh fish</span>
+          <span class="rest-tag">Rooftop</span>
+          <span class="rest-tag">Romantic</span>
+        </div>
+        <div class="rest-price">$$ · Near Acropolis</div>
+        <span class="rest-card-link">Open in Maps ↗</span>
+      </a>
+
+      <a href="https://maps.google.com/?cid=ChIJIwPiupS7oRQRNFrkgjuleYY" target="_blank" class="rest-card">
+        <div class="rest-card-name">Kuzina</div>
+        <div class="rest-card-type">Modern Greek · Terrace · Plaka</div>
+        <div class="rest-card-desc">Creative modern Greek cuisine with a spectacular terrace overlooking the Temple of Hephaestus. Chef-driven dishes with strong vegetarian and fresh seafood options. One of Athens's most beautiful restaurants.</div>
+        <div class="rest-card-tags">
+          <span class="rest-tag">Vegetarian options</span>
+          <span class="rest-tag">Seafood</span>
+          <span class="rest-tag">Terrace views</span>
+          <span class="rest-tag">Upscale</span>
+        </div>
+        <div class="rest-price">$$$ · Near Ancient Agora</div>
+        <span class="rest-card-link">Open in Maps ↗</span>
+      </a>
+
+      <a href="https://maps.google.com/?cid=ChIJ1ySaMjy9oRQRwY8k28VGqWM" target="_blank" class="rest-card">
+        <div class="rest-card-name">Tzitzikas &amp; Mermigas</div>
+        <div class="rest-card-type">Mezze · Greek Taverna · Monastiraki</div>
+        <div class="rest-card-desc">Beloved mezze restaurant with an excellent vegetarian spread. Smoked aubergine, saganaki, grilled octopus, fresh salads. Generous portions, great value, lively atmosphere. A local staple.</div>
+        <div class="rest-card-tags">
+          <span class="rest-tag">Vegetarian-forward</span>
+          <span class="rest-tag">Octopus</span>
+          <span class="rest-tag">Casual</span>
+          <span class="rest-tag">Best value</span>
+        </div>
+        <div class="rest-price">$$ · Monastiraki</div>
+        <span class="rest-card-link">Open in Maps ↗</span>
+      </a>
+
+      <a href="https://maps.google.com/?cid=ChIJc08U3T29oRQRpdSvA2fc56A" target="_blank" class="rest-card">
+        <div class="rest-card-name">Avocado Athens</div>
+        <div class="rest-card-type">Vegetarian / Vegan · Café · Plaka</div>
+        <div class="rest-card-desc">Athens's best vegetarian café — creative plant-based dishes, fresh smoothies, poke bowls, protein-rich mains. Perfect lunch spot for your wife. Near Syntagma and your hotel.</div>
+        <div class="rest-card-tags">
+          <span class="rest-tag">Fully vegetarian</span>
+          <span class="rest-tag">Vegan options</span>
+          <span class="rest-tag">Café</span>
+          <span class="rest-tag">Lunch ideal</span>
+        </div>
+        <div class="rest-price">$$ · Near your hotel</div>
+        <span class="rest-card-link">Open in Maps ↗</span>
+      </a>
+
+      <a href="https://maps.google.com/?q=falafel+monastiraki+athens" target="_blank" class="rest-card">
+        <div class="rest-card-name">Monastiraki Falafel Spots</div>
+        <div class="rest-card-type">Street Food · Quick Lunch</div>
+        <div class="rest-card-desc">Multiple falafel and street food spots clustered in Monastiraki. Cheap, fast, delicious — perfect for a midday refuel between sites. Your wife can load up on falafel while you grab fish mezze nearby.</div>
+        <div class="rest-card-tags">
+          <span class="rest-tag">Falafel</span>
+          <span class="rest-tag">Street food</span>
+          <span class="rest-tag">Quick</span>
+          <span class="rest-tag">Budget</span>
+        </div>
+        <div class="rest-price">$ · Monastiraki Square</div>
+        <span class="rest-card-link">Search on Maps ↗</span>
+      </a>
+
+    </div>
+
+    <div class="rest-city-label">Santorini</div>
+    <div class="rest-grid">
+
+      <a href="https://maps.google.com/?cid=ChIJL3_uDoDLmRQR1WeebhTH6h4" target="_blank" class="rest-card">
+        <div class="rest-card-name">Lauda Restaurant</div>
+        <div class="rest-card-type">Fine Dining · Tasting Menu · Oia</div>
+        <div class="rest-card-desc">Perched on the Oia cliffs with unobstructed caldera views. The chef's table is 10 courses with wine pairing — Michelin-quality, impeccable service. The most special dinner on the island. Reserve months in advance for summer.</div>
+        <div class="rest-card-tags">
+          <span class="rest-tag">Tasting menu</span>
+          <span class="rest-tag">Caldera views</span>
+          <span class="rest-tag">Vegetarian adaptable</span>
+          <span class="rest-tag">Honeymoon-worthy</span>
+        </div>
+        <div class="rest-price">$$$$ · Oia · Reserve: +30 2286 186696</div>
+        <span class="rest-card-link">Open in Maps ↗</span>
+      </a>
+
+      <a href="https://maps.google.com/?cid=ChIJX8E34kPPmRQRuP0FvNTwPMg" target="_blank" class="rest-card">
+        <div class="rest-card-name">Selene Restaurant</div>
+        <div class="rest-card-type">Fine Dining · Modern Greek · Fira</div>
+        <div class="rest-card-desc">Elegant tasting menu experience in a restored monastery setting. Refined, ingredient-forward cooking rooted in Santorinian tradition. Outstanding service. A romantic anniversary-dinner caliber experience.</div>
+        <div class="rest-card-tags">
+          <span class="rest-tag">Tasting menu</span>
+          <span class="rest-tag">Romantic</span>
+          <span class="rest-tag">Modern Greek</span>
+          <span class="rest-tag">Vegetarian menu</span>
+        </div>
+        <div class="rest-price">$$$$ · Fira</div>
+        <span class="rest-card-link">Open in Maps ↗</span>
+      </a>
+
+      <a href="https://maps.google.com/?cid=ChIJnx7pFIDLmRQRyCcRRlJ0GPA" target="_blank" class="rest-card">
+        <div class="rest-card-name">1800-Floga</div>
+        <div class="rest-card-type">Greek · Seafood · Oia</div>
+        <div class="rest-card-desc">Elegant and intimate Oia restaurant in a restored captain's house. Standout stuffed calamari, seafood risotto, and grilled octopus. Good pasta and vegetarian risotto options. Beautiful setting for a relaxed dinner.</div>
+        <div class="rest-card-tags">
+          <span class="rest-tag">Seafood</span>
+          <span class="rest-tag">Pasta + risotto</span>
+          <span class="rest-tag">Intimate</span>
+          <span class="rest-tag">Oia setting</span>
+        </div>
+        <div class="rest-price">$$$ · Oia</div>
+        <span class="rest-card-link">Open in Maps ↗</span>
+      </a>
+
+      <a href="https://maps.google.com/?cid=ChIJB2D9AoDLmRQRd5zE5RIeY4o" target="_blank" class="rest-card">
+        <div class="rest-card-name">Pitogyros</div>
+        <div class="rest-card-type">Traditional Grill · Casual · Oia</div>
+        <div class="rest-card-desc">The highest-rated casual spot on the island for good reason. Juicy souvlaki, gyros, generous portions, great fries. Veggie gyros available for your wife — you'll love the grilled options. Covered outdoor seating.</div>
+        <div class="rest-card-tags">
+          <span class="rest-tag">Veggie gyros</span>
+          <span class="rest-tag">Casual</span>
+          <span class="rest-tag">Best value Santorini</span>
+          <span class="rest-tag">Outdoor seating</span>
+        </div>
+        <div class="rest-price">$ · Oia · Perfect for lunch</div>
+        <span class="rest-card-link">Open in Maps ↗</span>
+      </a>
+
+    </div>
+  </div>
+</div>
+
+<!-- HOTELS -->
+<section class="section" id="hotels">
+  <div class="section-label">Where You're Staying</div>
+  <h2 class="section-title">Your <em>Hotels</em></h2>
+
+  <div class="hotels-grid">
+    <div class="hotel-card">
+      <div class="hotel-banner hotel-banner-athens" data-city="Athens"></div>
+      <div class="hotel-body">
+        <div class="hotel-name">Academias Hotel</div>
+        <div class="hotel-collection">Autograph Collection · Marriott</div>
+        <div class="hotel-desc">Boutique 68-room hotel in Kolonaki — Athens's most elegant neighborhood. Acropolis views from upper rooms, rooftop bar with stunning night views of the lit Parthenon. An acclaimed Japanese restaurant (Symposium) and exceptional breakfast.</div>
+        <div class="hotel-dates">June 29 – July 1 · 2 nights</div>
+      </div>
+    </div>
+    <div class="hotel-card">
+      <div class="hotel-banner hotel-banner-santorini" data-city="Santorini"></div>
+      <div class="hotel-body">
+        <div class="hotel-name">Domes Novos Santorini</div>
+        <div class="hotel-collection">Autograph Collection · Marriott</div>
+        <div class="hotel-desc">Hidden gem near Oia — private swim-up suites, spa, exceptional caldera views, intimate atmosphere. Only two years old. Award-winning hospitality. The kind of place that makes you want to never leave.</div>
+        <div class="hotel-dates">July 1 – 5 · 4 nights</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TIPS -->
+<section class="section" id="tips" style="background: var(--cream); padding-top: 0;">
+  <div class="section-label">Good to Know</div>
+  <h2 class="section-title"><em>Trip Tips</em></h2>
+
+  <div class="tips-grid">
+    <div class="tip-card">
+      <div class="tip-icon">🎟</div>
+      <div class="tip-title">Book Acropolis Now</div>
+      <div class="tip-text">Timed entry tickets sell out weeks ahead in July. Book immediately at hhticket.gr or Viator. Adult tickets are €30 since April 2025.</div>
+    </div>
+    <div class="tip-card">
+      <div class="tip-icon">⛵</div>
+      <div class="tip-title">Book the Catamaran</div>
+      <div class="tip-text">July sunset cruises fill up weeks in advance. Free cancellation up to 24 hrs. Book now and cancel later if needed.</div>
+    </div>
+    <div class="tip-card">
+      <div class="tip-icon">🕯</div>
+      <div class="tip-title">Shabbat Planning</div>
+      <div class="tip-text">Shabbat starts Friday July 4 at ~8:30pm. Wrap up touring by afternoon. July 5 departure at 6am — arrange hotel transfer the night before.</div>
+    </div>
+    <div class="tip-card">
+      <div class="tip-icon">🌡</div>
+      <div class="tip-title">July Heat</div>
+      <div class="tip-text">Athens in July averages 95°F. Do outdoor sites before noon. Museums and air conditioning in the afternoon. Santorini has a sea breeze — far more comfortable.</div>
+    </div>
+    <div class="tip-card">
+      <div class="tip-icon">🚌</div>
+      <div class="tip-title">Getting Around</div>
+      <div class="tip-text">Athens: metro + walking (your hotel is well-placed). Santorini: rent an ATV or use taxis — the island is small but hilly.</div>
+    </div>
+    <div class="tip-card">
+      <div class="tip-icon">🍽</div>
+      <div class="tip-title">Dining Note</div>
+      <div class="tip-text">No meat at non-kosher restaurants. Fish freely available everywhere. Your wife will find excellent vegetarian options — Greek cuisine is naturally veggie-forward.</div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-title">Καλό ταξίδι</div>
+  <div class="footer-sub" style="margin-top: 8px;">Have a beautiful journey</div>
+  <div style="width: 40px; height: 1px; background: rgba(201,169,110,0.3); margin: 24px auto;"></div>
+  <div class="footer-sub">June 29 – July 5 · Athens &amp; Santorini</div>
+</footer>
+
+<script>
+  // TOC active state — drives both floating dots (desktop) and mobile nav strip
+  const tocItems = document.querySelectorAll('.toc-item');
+  const mobileLinks = document.querySelectorAll('.mobile-nav a');
+  const sections = ['flights','athens','santorini','activities','restaurants','hotels'];
+
+  function updateTOC() {
+    const scrollY = window.scrollY + 120;
+    let active = sections[0];
+    sections.forEach(id => {
+      const el = document.getElementById(id);
+      if (el && el.offsetTop <= scrollY) active = id;
+    });
+
+    // Desktop floating dots
+    tocItems.forEach(item => {
+      item.classList.toggle('active', item.dataset.section === active);
+    });
+
+    // Mobile nav strip — highlight + scroll active link into view
+    mobileLinks.forEach(link => {
+      const isActive = link.getAttribute('href') === '#' + active;
+      link.classList.toggle('active', isActive);
+      if (isActive) {
+        link.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' });
+      }
+    });
+  }
+
+  window.addEventListener('scroll', updateTOC, { passive: true });
+  updateTOC();
+</script>
+
+</body>
+</html>
