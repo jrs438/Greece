@@ -47,7 +47,7 @@
 
   .hero-bg {
     position: absolute; inset: 0;
-    background: 
+    background:
       radial-gradient(ellipse at 30% 60%, rgba(26,82,118,0.7) 0%, transparent 60%),
       radial-gradient(ellipse at 70% 40%, rgba(139,58,139,0.3) 0%, transparent 50%),
       radial-gradient(ellipse at 50% 80%, rgba(232,115,74,0.25) 0%, transparent 40%),
@@ -83,9 +83,9 @@
     position: absolute;
     bottom: 15%; left: 0; right: 0;
     height: 200px;
-    background: linear-gradient(to top, 
-      rgba(232,115,74,0.35) 0%, 
-      rgba(212,160,74,0.2) 30%, 
+    background: linear-gradient(to top,
+      rgba(232,115,74,0.35) 0%,
+      rgba(212,160,74,0.2) 30%,
       transparent 100%);
   }
 
@@ -108,9 +108,9 @@
 
   .hero-title {
     font-family: 'Cormorant Garamond', serif;
-    font-size: clamp(56px, 10vw, 110px);
+    font-size: clamp(48px, 8vw, 96px);
     font-weight: 300;
-    line-height: 0.9;
+    line-height: 0.95;
     color: var(--white);
     letter-spacing: -0.02em;
     margin-bottom: 12px;
@@ -124,7 +124,7 @@
   .hero-subtitle {
     font-family: 'Cormorant Garamond', serif;
     font-style: italic;
-    font-size: clamp(20px, 3vw, 28px);
+    font-size: clamp(18px, 2.5vw, 24px);
     font-weight: 300;
     color: rgba(245,240,232,0.6);
     margin-bottom: 48px;
@@ -135,14 +135,15 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 20px;
+    gap: 16px;
     color: var(--gold);
-    font-size: 12px;
+    font-size: 11px;
     letter-spacing: 0.2em;
     text-transform: uppercase;
     font-weight: 400;
+    flex-wrap: wrap;
   }
-  .hero-dates .divider { width: 40px; height: 1px; background: var(--gold); opacity: 0.5; }
+  .hero-dates .divider { width: 30px; height: 1px; background: var(--gold); opacity: 0.5; }
 
   .scroll-hint {
     position: absolute;
@@ -202,7 +203,7 @@
   }
   .nav-links {
     display: flex;
-    gap: 32px;
+    gap: 28px;
     list-style: none;
   }
   .nav-links a {
@@ -253,7 +254,7 @@
   }
   .section-title em { font-style: italic; color: var(--sky); }
 
-  /* ── FLIGHTS STRIP ── */
+  /* ── TRAVEL STRIP ── */
   .flights-strip {
     background: var(--aegean);
     padding: 40px 32px;
@@ -272,7 +273,7 @@
   }
   .flights-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
     gap: 2px;
   }
   .flight-card {
@@ -412,7 +413,7 @@
   }
   .rest-pill .dot { width: 5px; height: 5px; border-radius: 50%; background: var(--gold); flex-shrink: 0; }
 
-  /* Shabbat notice */
+  /* Shabbat / travel notice */
   .shabbat-note {
     display: flex;
     align-items: flex-start;
@@ -471,6 +472,9 @@
     color: var(--gold);
     margin-bottom: 10px;
     font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 8px;
   }
   .activity-title {
     font-family: 'Cormorant Garamond', serif;
@@ -504,6 +508,12 @@
     color: var(--muted);
     letter-spacing: 0.05em;
   }
+  .meta-chip.confirmed {
+    background: rgba(46,125,50,0.08);
+    border-color: rgba(46,125,50,0.3);
+    color: #2e7d32;
+    font-weight: 500;
+  }
   .book-btn {
     display: inline-block;
     background: var(--aegean);
@@ -524,6 +534,11 @@
     margin-left: 8px;
   }
   .book-btn.secondary:hover { background: var(--aegean); color: var(--gold-light); }
+  .book-btn.confirmed-btn {
+    background: #2e7d32;
+    cursor: default;
+    pointer-events: none;
+  }
 
   /* ── RESTAURANTS ── */
   .rest-section-bg {
@@ -622,7 +637,7 @@
   /* ── HOTELS ── */
   .hotels-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
     gap: 24px;
     margin-top: 8px;
   }
@@ -638,6 +653,9 @@
   }
   .hotel-banner-athens {
     background: linear-gradient(135deg, #0d2b45 0%, #1a5276 50%, #2e86c1 100%);
+  }
+  .hotel-banner-paros {
+    background: linear-gradient(135deg, #0d6e8a 0%, #1a9bb5 45%, #5ecdd8 100%);
   }
   .hotel-banner-santorini {
     background: linear-gradient(135deg, #e8734a 0%, #d4a04a 40%, #8b3a8b 100%);
@@ -795,7 +813,7 @@
     transform: scale(1.3);
   }
 
-  /* Activity pill - same style as rest-pill but different accent */
+  /* Activity pill */
   .act-pill {
     display: inline-flex;
     align-items: center;
@@ -819,6 +837,17 @@
   }
   .act-pill .dot { width: 5px; height: 5px; border-radius: 50%; background: var(--sky); flex-shrink: 0; }
   .act-pill:hover .dot { background: var(--gold-light); }
+  .act-pill.confirmed-pill {
+    background: rgba(46,125,50,0.07);
+    border-color: rgba(46,125,50,0.35);
+    color: #2e7d32;
+  }
+  .act-pill.confirmed-pill .dot { background: #2e7d32; }
+  .act-pill.confirmed-pill:hover {
+    background: #2e7d32;
+    color: white;
+    border-color: #2e7d32;
+  }
 
   /* ── RESPONSIVE / MOBILE ── */
   @media (max-width: 768px) {
@@ -912,8 +941,9 @@
 
 <!-- FLOATING TOC -->
 <nav class="toc" aria-label="Page sections">
-  <a href="#flights" class="toc-item" data-section="flights"><span class="toc-label">Flights</span><span class="toc-dot"></span></a>
+  <a href="#travel" class="toc-item" data-section="travel"><span class="toc-label">Travel</span><span class="toc-dot"></span></a>
   <a href="#athens" class="toc-item" data-section="athens"><span class="toc-label">Athens</span><span class="toc-dot"></span></a>
+  <a href="#paros" class="toc-item" data-section="paros"><span class="toc-label">Paros</span><span class="toc-dot"></span></a>
   <a href="#santorini" class="toc-item" data-section="santorini"><span class="toc-label">Santorini</span><span class="toc-dot"></span></a>
   <a href="#activities" class="toc-item" data-section="activities"><span class="toc-label">Activities</span><span class="toc-dot"></span></a>
   <a href="#restaurants" class="toc-item" data-section="restaurants"><span class="toc-label">Restaurants</span><span class="toc-dot"></span></a>
@@ -927,7 +957,6 @@
   <div class="horizon-glow"></div>
   <svg class="caldera-svg" viewBox="0 0 1440 200" preserveAspectRatio="none">
     <path d="M0,200 L0,160 C50,160 80,140 120,130 C160,120 200,125 240,118 C280,110 300,95 340,90 C380,85 410,92 450,88 C490,84 510,70 540,65 C570,60 590,68 620,60 C650,52 665,38 690,35 C715,32 730,45 755,42 C780,38 790,25 815,22 C840,18 858,30 880,28 C902,25 912,12 935,10 C958,8 970,20 995,22 C1020,24 1035,15 1060,18 C1085,20 1095,35 1120,38 C1145,40 1158,30 1185,35 C1212,40 1225,55 1255,58 C1285,60 1310,50 1340,55 C1370,60 1400,75 1440,80 L1440,200 Z" fill="rgba(201,169,110,0.8)"/>
-    <!-- White cubic domes -->
     <ellipse cx="690" cy="35" rx="12" ry="8" fill="white"/>
     <ellipse cx="755" cy="42" rx="10" ry="7" fill="white"/>
     <ellipse cx="815" cy="22" rx="14" ry="9" fill="white"/>
@@ -938,12 +967,14 @@
   </svg>
   <div class="hero-content">
     <div class="hero-eyebrow">A Romantic Journey · June – July 2025</div>
-    <h1 class="hero-title">Athens<br><em>&amp; Santorini</em></h1>
-    <p class="hero-subtitle">Seven days between ancient wonder and caldera light</p>
+    <h1 class="hero-title">Athens · <em>Paros</em><br><em>&amp; Santorini</em></h1>
+    <p class="hero-subtitle">Seven days across ancient marble, Cycladic whitewash, and caldera light</p>
     <div class="hero-dates">
       <span>June 29</span>
       <div class="divider"></div>
       <span>Athens</span>
+      <div class="divider"></div>
+      <span>Paros</span>
       <div class="divider"></div>
       <span>Santorini</span>
       <div class="divider"></div>
@@ -958,8 +989,9 @@
   <div class="nav-inner">
     <div class="nav-logo">Greece, 2025</div>
     <ul class="nav-links">
-      <li><a href="#flights">Flights</a></li>
+      <li><a href="#travel">Travel</a></li>
       <li><a href="#athens">Athens</a></li>
+      <li><a href="#paros">Paros</a></li>
       <li><a href="#santorini">Santorini</a></li>
       <li><a href="#activities">Activities</a></li>
       <li><a href="#restaurants">Restaurants</a></li>
@@ -967,8 +999,9 @@
     </ul>
   </div>
   <div class="mobile-nav" style="display:none">
-    <a href="#flights">Flights</a>
+    <a href="#travel">Travel</a>
     <a href="#athens">Athens</a>
+    <a href="#paros">Paros</a>
     <a href="#santorini">Santorini</a>
     <a href="#activities">Activities</a>
     <a href="#restaurants">Restaurants</a>
@@ -977,10 +1010,10 @@
   </div>
 </nav>
 
-<!-- FLIGHTS -->
-<div class="flights-strip" id="flights">
+<!-- TRAVEL PLAN -->
+<div class="flights-strip" id="travel">
   <div class="flights-inner">
-    <div class="flights-label">✈ Flight Plan</div>
+    <div class="flights-label">✈ &nbsp;⛴ &nbsp; Travel Plan</div>
     <div class="flights-grid">
       <div class="flight-card">
         <div class="flight-num">UA 124</div>
@@ -988,14 +1021,19 @@
         <div class="flight-detail">Departs June 28<br>Arrives Athens · June 29, 8:10 am</div>
       </div>
       <div class="flight-card">
-        <div class="flight-num">A3 348</div>
-        <div class="flight-route">ATH → JTR</div>
-        <div class="flight-detail">Departs July 1 · 7:50 am<br>Arrives Santorini · 8:40 am</div>
+        <div class="flight-num">Blue Star Ferry</div>
+        <div class="flight-route">Piraeus → Paros</div>
+        <div class="flight-detail">June 30 · Departs 7:30 am<br>Piraeus port · ~4.5 hrs · Arrives ~noon</div>
       </div>
       <div class="flight-card">
-        <div class="flight-num">A3 351 + Connection</div>
+        <div class="flight-num">Ferry</div>
+        <div class="flight-route">Paros → Santorini</div>
+        <div class="flight-detail">July 2 · Departs 10:35 am<br>~2 hrs · Arrives Athinios ~12:30 pm</div>
+      </div>
+      <div class="flight-card">
+        <div class="flight-num">Connection via ATH</div>
         <div class="flight-route">JTR → ATH → EWR</div>
-        <div class="flight-detail">Departs Santorini · July 5, 6:00 am<br>Via Athens · Return to Newark</div>
+        <div class="flight-detail">Departs Santorini · July 5, 8:25 am<br>Via Athens · Return to Newark</div>
       </div>
     </div>
   </div>
@@ -1004,11 +1042,11 @@
 <!-- ATHENS ITINERARY -->
 <section class="section" id="athens">
   <div class="section-label">Part One</div>
-  <h2 class="section-title">Athens,<br><em>June 29 – 30</em></h2>
+  <h2 class="section-title">Athens,<br><em>June 29</em></h2>
 
   <div class="days-grid">
 
-    <!-- Day 1 -->
+    <!-- Day 1: June 29 -->
     <div class="day-card">
       <div class="day-date">
         <div class="day-num">29</div>
@@ -1016,28 +1054,24 @@
         <div class="day-weekday">Sunday</div>
       </div>
       <div class="day-body">
-        <div class="day-title">Arrival Day — <em>Ease Into the Ancient City</em></div>
+        <div class="day-title">Arrival Day — <em>The Acropolis Awaits</em></div>
         <ul class="timeline">
           <li class="tl-item">
-            <span class="tl-time">~10 am</span>
-            <span class="tl-text"><strong>Check in at Academias Hotel.</strong> Drop bags — room may not be ready. Freshen up and head straight out while the morning is still cool.</span>
+            <span class="tl-time">8:10 am</span>
+            <span class="tl-text"><strong>Land at Athens International (ATH).</strong> Metro Line 3 to Syntagma (~40 min, €10.50). Drop bags at hotel — room may not be ready at this hour.</span>
           </li>
           <li class="tl-item">
-            <span class="tl-time">Morning</span>
-            <span class="tl-text"><strong>Monastiraki.</strong> Ten-minute walk from your hotel. Wander the bazaar, find a café, let the city wash over you. No agenda.</span>
-          </li>
-          <li class="tl-item">
-            <span class="tl-time">Late Morning</span>
-            <span class="tl-text"><strong>Acropolis &amp; Parthenon.</strong> Go before the midday heat peaks. Budget 2–2.5 hours. Pre-book timed entry — lines in July are 45–120 min without a ticket.
+            <span class="tl-time">10:00 am</span>
+            <span class="tl-text">
+              <strong>Acropolis Tour — Confirmed.</strong> Your 10am guided tour. The best possible timing — before the midday heat and peak crowds. Budget 2.5–3 hours for the site and surrounding monuments.
               <br><br>
-              <a href="https://www.viator.com/tours/Athens/Athens-All-Included-Acropolis-and-Museum-In-a-Cultural-Guided-Walking-Tour/d496-51192P6" target="_blank" class="act-pill"><span class="dot"></span>Guided Tour + Entry · Viator</a>
-              <a href="https://hhticket.gr" target="_blank" class="act-pill"><span class="dot"></span>Official Gov't Tickets</a>
+              <span class="act-pill confirmed-pill"><span class="dot"></span>Acropolis Tour · 10:00 am · Booked</span>
             </span>
           </li>
           <li class="tl-item">
             <span class="tl-time">Lunch</span>
             <span class="tl-text">
-              Lunch near the Acropolis — a few good options:
+              Lunch near the Acropolis — let the tour guide recommend, or head to one of these:
               <br><br>
               <a href="https://maps.google.com/?q=Strofi+Restaurant+Athens" target="_blank" class="rest-pill"><span class="dot"></span>Strofi</a>
               <a href="https://maps.google.com/?q=Kuzina+Restaurant+Athens" target="_blank" class="rest-pill"><span class="dot"></span>Kuzina</a>
@@ -1046,17 +1080,33 @@
           </li>
           <li class="tl-item">
             <span class="tl-time">Afternoon</span>
-            <span class="tl-text"><strong>Acropolis Museum.</strong> World-class, air conditioned, perfect for jet lag. ~1.5 hours. Just below the rock — easy walk from the site.</span>
+            <span class="tl-text"><strong>Acropolis Museum.</strong> World-class, air conditioned, perfect for jet lag recovery. ~1.5 hours. Just below the rock — easy walk from the site. If energy allows, stroll into Plaka's narrow lanes.</span>
           </li>
           <li class="tl-item">
             <span class="tl-time">Evening</span>
-            <span class="tl-text"><strong>Rooftop at Academias Hotel</strong> has Acropolis views — perfect for a relaxed first night. Or head back to Monastiraki for dinner.</span>
+            <span class="tl-text">
+              Dinner in Monastiraki or Plaka. Keep it relatively early — you have a <strong>7:30am ferry tomorrow</strong> from Piraeus port.
+              <br><br>
+              <a href="https://maps.google.com/?q=Tzitzikas+kai+Mermigas+Athens" target="_blank" class="rest-pill"><span class="dot"></span>Tzitzikas &amp; Mermigas</a>
+              <a href="https://maps.google.com/?q=Strofi+Restaurant+Athens" target="_blank" class="rest-pill"><span class="dot"></span>Strofi</a>
+            </span>
           </li>
         </ul>
+        <div class="shabbat-note">⛴ Ferry to Paros is 7:30am from Piraeus. Leave your hotel by 6:00–6:15am — take a taxi straight to the port (~35 min, ~€25). Set your alarm tonight.</div>
       </div>
     </div>
 
-    <!-- Day 2 -->
+  </div>
+</section>
+
+<!-- PAROS ITINERARY -->
+<section class="section" id="paros" style="padding-top: 0;">
+  <div class="section-label">Part Two</div>
+  <h2 class="section-title">Paros,<br><em>June 30 – July 2</em></h2>
+
+  <div class="days-grid">
+
+    <!-- June 30 -->
     <div class="day-card">
       <div class="day-date">
         <div class="day-num">30</div>
@@ -1064,53 +1114,37 @@
         <div class="day-weekday">Monday</div>
       </div>
       <div class="day-body">
-        <div class="day-title">Full Day — <em>The Old City</em></div>
+        <div class="day-title">Ferry Arrival — <em>Welcome to the Cyclades</em></div>
         <ul class="timeline">
           <li class="tl-item">
-            <span class="tl-time">Morning</span>
-            <span class="tl-text"><strong>Ancient Agora.</strong> The old Athenian marketplace below the Acropolis — beautiful, less crowded, historically rich. ~1.5 hours. <em>Note: as of April 2025 the old combo ticket is discontinued — purchase separately.</em></span>
+            <span class="tl-time">7:30 am</span>
+            <span class="tl-text"><strong>Blue Star Ferry departs Piraeus.</strong> Find a good deck spot or settle into the lounge — the sail through the Saronic Gulf is beautiful. Coffee and light snacks on board.</span>
           </li>
           <li class="tl-item">
-            <span class="tl-time">Mid-Morning</span>
-            <span class="tl-text"><strong>Plaka neighborhood</strong> stroll. Athens's oldest district — narrow marble lanes, bougainvillea, no agenda needed. End at a café.</span>
-          </li>
-          <li class="tl-item">
-            <span class="tl-time">Lunch</span>
-            <span class="tl-text">
-              Lunch in Monastiraki or Plaka:
-              <br><br>
-              <a href="https://maps.google.com/?q=Tzitzikas+kai+Mermigas+Athens" target="_blank" class="rest-pill"><span class="dot"></span>Tzitzikas &amp; Mermigas</a>
-              <a href="https://maps.google.com/?q=Avocado+Athens+Restaurant" target="_blank" class="rest-pill"><span class="dot"></span>Avocado Athens</a>
-              <a href="https://maps.google.com/?q=falafel+monastiraki+athens" target="_blank" class="rest-pill"><span class="dot"></span>Monastiraki Falafel</a>
-            </span>
+            <span class="tl-time">~Noon</span>
+            <span class="tl-text"><strong>Arrive Parikia port, Paros.</strong> The capital's harbor is immediately charming — whitewashed buildings, fishing boats, kafeneions. Taxi or hotel transfer to the Cosme (~15 min).</span>
           </li>
           <li class="tl-item">
             <span class="tl-time">Afternoon</span>
-            <span class="tl-text"><strong>Syntagma Square + Changing of the Guard</strong> (every hour on the hour). Then explore <strong>Kolonaki</strong> — the upscale neighborhood your hotel is in. Café, window shopping.</span>
+            <span class="tl-text"><strong>Settle into the Cosme.</strong> Decompress, pool, get your bearings on the island. Paros moves at a different pace than Athens — lean into it. No agenda this afternoon.</span>
+          </li>
+          <li class="tl-item">
+            <span class="tl-time">Late Afternoon</span>
+            <span class="tl-text"><strong>Naoussa village.</strong> A 20-minute drive north — the most photogenic harbor on the island. Narrow lanes, blue-domed chapels, fishing boats draped with nets, the Venetian castle ruins at the water's edge.</span>
           </li>
           <li class="tl-item">
             <span class="tl-time">Evening</span>
             <span class="tl-text">
-              Dinner in Kolonaki or Monastiraki. Early night — <strong>7:50am flight to Santorini tomorrow.</strong>
+              Dinner in Naoussa — some of the best fish tavernas in the Cyclades are right here on the harbor:
               <br><br>
-              <a href="https://maps.google.com/?q=Strofi+Restaurant+Athens" target="_blank" class="rest-pill"><span class="dot"></span>Strofi</a>
-              <a href="https://maps.google.com/?q=Kuzina+Restaurant+Athens" target="_blank" class="rest-pill"><span class="dot"></span>Kuzina</a>
-              <a href="https://maps.google.com/?q=Tzitzikas+kai+Mermigas+Athens" target="_blank" class="rest-pill"><span class="dot"></span>Tzitzikas &amp; Mermigas</a>
+              <a href="https://maps.google.com/?q=Barbarossa+Naoussa+Paros" target="_blank" class="rest-pill"><span class="dot"></span>Barbarossa</a>
+              <a href="https://maps.google.com/?q=Tao%27s+Restaurant+Naoussa+Paros" target="_blank" class="rest-pill"><span class="dot"></span>Tao's</a>
+              <a href="https://maps.google.com/?q=Levantes+Restaurant+Naoussa+Paros" target="_blank" class="rest-pill"><span class="dot"></span>Levantes</a>
             </span>
           </li>
         </ul>
       </div>
     </div>
-
-  </div>
-</section>
-
-<!-- SANTORINI ITINERARY -->
-<section class="section" id="santorini" style="padding-top: 0;">
-  <div class="section-label">Part Two</div>
-  <h2 class="section-title">Santorini,<br><em>July 1 – 4</em></h2>
-
-  <div class="days-grid">
 
     <!-- July 1 -->
     <div class="day-card">
@@ -1120,36 +1154,56 @@
         <div class="day-weekday">Tuesday</div>
       </div>
       <div class="day-body">
-        <div class="day-title">Arrival in <em>Oia</em></div>
+        <div class="day-title">Full Day — <em>The Soul of Paros</em></div>
         <ul class="timeline">
           <li class="tl-item">
-            <span class="tl-time">8:40 am</span>
-            <span class="tl-text"><strong>Land at Santorini Airport (JTR).</strong> Transfer to Domes Novos, Tholos — near Oia. ~30 min drive.</span>
+            <span class="tl-time">Morning</span>
+            <span class="tl-text"><strong>Panagia Ekatontapyliani, Parikia.</strong> One of the oldest and most impressive Byzantine churches in Greece — the "Church of 100 Doors," built in 326 AD. Stunning interior, completely serene, a genuine landmark.</span>
           </li>
           <li class="tl-item">
-            <span class="tl-time">Morning</span>
-            <span class="tl-text"><strong>Caldera Hike: Fira to Oia.</strong> You're in by 9am — perfect timing. Start in Fira, walk the caldera rim north to Oia. 3–4 hours. Breathtaking the entire way. <em>No booking needed — just walk.</em></span>
+            <span class="tl-time">Mid-Morning</span>
+            <span class="tl-text"><strong>Parikia old town.</strong> Wander the medieval kastro district — layered Venetian walls built over ancient marble columns, whitewashed lanes so narrow you can touch both sides. Find a café on the main square.</span>
           </li>
           <li class="tl-item">
             <span class="tl-time">Lunch</span>
             <span class="tl-text">
-              Arrive in Oia hungry — you've earned it:
+              Back in Naoussa or at the Cosme:
               <br><br>
-              <a href="https://maps.google.com/?q=Pitogyros+Oia+Santorini" target="_blank" class="rest-pill"><span class="dot"></span>Pitogyros</a>
-              <a href="https://maps.google.com/?q=1800+Floga+Restaurant+Oia+Santorini" target="_blank" class="rest-pill"><span class="dot"></span>1800-Floga</a>
+              <a href="https://maps.google.com/?q=Barbarossa+Naoussa+Paros" target="_blank" class="rest-pill"><span class="dot"></span>Barbarossa</a>
+              <a href="https://maps.google.com/?q=To+Tamarisko+Parikia+Paros" target="_blank" class="rest-pill"><span class="dot"></span>Tamarisko (Parikia)</a>
             </span>
           </li>
           <li class="tl-item">
             <span class="tl-time">Afternoon</span>
-            <span class="tl-text">Settle into Domes Novos. Pool, spa, decompress.</span>
+            <span class="tl-text"><strong>Kolymbithres Beach.</strong> One of Paros's signature spots — smooth granite boulders carved by wind and water into fantastical shapes, sheltering calm turquoise coves. A short boat taxi from Naoussa harbor, or drive.</span>
           </li>
           <li class="tl-item">
-            <span class="tl-time">Sunset</span>
-            <span class="tl-text"><strong>Oia village at golden hour.</strong> Arrive early for a caldera-view bar spot. Watch the famous sunset — you're steps from the best vantage point on the island.</span>
+            <span class="tl-time">Late Afternoon</span>
+            <span class="tl-text"><strong>Optional: Moraitis Winery.</strong> One of the oldest wineries in the Cyclades — try their Monemvasia white and local Muscat. The property is lovely and unpretentious. Book a quick visit in advance.</span>
+          </li>
+          <li class="tl-item">
+            <span class="tl-time">Evening</span>
+            <span class="tl-text">
+              Sunset from the Naoussa harbor wall, then dinner. <em>Pack tonight — 10:35am ferry to Santorini tomorrow. Hotel checkout before departure.</em>
+              <br><br>
+              <a href="https://maps.google.com/?q=Levantes+Restaurant+Naoussa+Paros" target="_blank" class="rest-pill"><span class="dot"></span>Levantes</a>
+              <a href="https://maps.google.com/?q=Tao%27s+Restaurant+Naoussa+Paros" target="_blank" class="rest-pill"><span class="dot"></span>Tao's</a>
+            </span>
           </li>
         </ul>
+        <div class="shabbat-note">⛴ Ferry to Santorini departs Paros at 10:35am July 2. Checkout at the Cosme by 10am, and get to Parikia port by 10:00am.</div>
       </div>
     </div>
+
+  </div>
+</section>
+
+<!-- SANTORINI ITINERARY -->
+<section class="section" id="santorini" style="padding-top: 0;">
+  <div class="section-label">Part Three</div>
+  <h2 class="section-title">Santorini,<br><em>July 2 – 5</em></h2>
+
+  <div class="days-grid">
 
     <!-- July 2 -->
     <div class="day-card">
@@ -1159,29 +1213,31 @@
         <div class="day-weekday">Wednesday</div>
       </div>
       <div class="day-body">
-        <div class="day-title"><em>Catamaran Day</em></div>
+        <div class="day-title">Arrival + <em>Sunset Cruise</em></div>
         <ul class="timeline">
           <li class="tl-item">
-            <span class="tl-time">Morning</span>
-            <span class="tl-text">Leisurely breakfast at Domes Novos. Private pool morning before the cruise.</span>
+            <span class="tl-time">~12:30 pm</span>
+            <span class="tl-text"><strong>Arrive Athinios port, Santorini.</strong> The ferry ride from Paros gives you your first dramatic view of the caldera cliffs. Hotel transfer up to Oia (~35 min). The Canaves Epitome will arrange it.</span>
           </li>
           <li class="tl-item">
             <span class="tl-time">Afternoon</span>
-            <span class="tl-text"><strong>Sunset Catamaran Cruise.</strong> Half-day sailing — caldera, hot springs, Red &amp; White Beaches, snorkeling, BBQ, local wine. Ends with the sunset from the water.
+            <span class="tl-text"><strong>Check into Canaves Epitome.</strong> Drop luggage, change, and take a moment on your terrace to absorb those caldera views. You've made it to one of the most beautiful places on earth.</span>
+          </li>
+          <li class="tl-item">
+            <span class="tl-time">Evening</span>
+            <span class="tl-text">
+              <strong>Sunset Catamaran Cruise — Confirmed.</strong> The timing is perfect — you arrive, settle in, and head straight onto the water. Sailing the caldera, hot springs, Red &amp; White Beaches, snorkeling, onboard BBQ, local wine. Sunset from the sea.
               <br><br>
-              <a href="https://www.viator.com/tours/Santorini/Santorini-Lagoon-560-Sunset-Tour-with-BBQ-and-Drinks/d959-7207P3" target="_blank" class="act-pill"><span class="dot"></span>Sunset Cruise (1,300+ reviews)</a>
-              <a href="https://www.viator.com/tours/Santorini/Exclusive/d959-280218P1" target="_blank" class="act-pill"><span class="dot"></span>Semi-Private Option</a>
+              <span class="act-pill confirmed-pill"><span class="dot"></span>Sunset Cruise · July 2 · Booked</span>
             </span>
           </li>
           <li class="tl-item">
-            <span class="tl-time">Dinner</span>
+            <span class="tl-time">Late Evening</span>
             <span class="tl-text">
-              Splurge dinner — the night calls for it:
+              Post-cruise dinner — you'll be back around 8:30–9pm, glowing from a day on the water. Keep it relaxed:
               <br><br>
-              <a href="https://maps.google.com/?q=Lauda+Restaurant+Oia+Santorini" target="_blank" class="rest-pill"><span class="dot"></span>Lauda Restaurant</a>
-              <a href="https://maps.google.com/?q=Selene+Restaurant+Fira+Santorini" target="_blank" class="rest-pill"><span class="dot"></span>Selene</a>
-              <br>
-              <a href="tel:+302286186696" class="act-pill" style="margin-top:6px"><span class="dot"></span>Reserve Lauda: +30 2286 186696</a>
+              <a href="https://maps.google.com/?q=Pitogyros+Oia+Santorini" target="_blank" class="rest-pill"><span class="dot"></span>Pitogyros (casual)</a>
+              <a href="https://maps.google.com/?q=1800+Floga+Restaurant+Oia+Santorini" target="_blank" class="rest-pill"><span class="dot"></span>1800-Floga</a>
             </span>
           </li>
         </ul>
@@ -1196,29 +1252,41 @@
         <div class="day-weekday">Thursday</div>
       </div>
       <div class="day-body">
-        <div class="day-title">Explore &amp; <em>Shabbat Eve</em></div>
+        <div class="day-title">Explore &amp; <em>Splurge Evening</em></div>
         <ul class="timeline">
           <li class="tl-item">
             <span class="tl-time">Morning</span>
-            <span class="tl-text"><strong>Akrotiri Archaeological Site.</strong> Bronze Age Minoan city preserved under volcanic ash — the "Pompeii of the Aegean." Stunning, and cool indoors. ~2 hours.</span>
+            <span class="tl-text"><strong>Akrotiri Archaeological Site.</strong> The "Pompeii of the Aegean" — a Minoan Bronze Age city preserved under 3,600-year-old volcanic ash. Stunning, and blessedly air-conditioned. Budget 2 hours. One of the most remarkable sites in Greece.</span>
           </li>
           <li class="tl-item">
             <span class="tl-time">Lunch</span>
             <span class="tl-text">
+              Return to Oia:
+              <br><br>
               <a href="https://maps.google.com/?q=Pitogyros+Oia+Santorini" target="_blank" class="rest-pill"><span class="dot"></span>Pitogyros</a>
               <a href="https://maps.google.com/?q=1800+Floga+Restaurant+Oia+Santorini" target="_blank" class="rest-pill"><span class="dot"></span>1800-Floga</a>
             </span>
           </li>
           <li class="tl-item">
             <span class="tl-time">Afternoon</span>
-            <span class="tl-text">Spa at Domes Novos. This is a good afternoon for it before Shabbat.</span>
+            <span class="tl-text"><strong>Hotel spa at Canaves Epitome</strong> or explore Oia village at leisure. The labyrinthine lanes of Oia in the early afternoon — before the sunset rush — are peaceful and beautiful. Browse the galleries and wine shops.</span>
           </li>
           <li class="tl-item">
-            <span class="tl-time">~8:30 pm</span>
-            <span class="tl-text"><strong>Shabbat begins at sunset.</strong> Plan dinner before or arrange hotel dining.</span>
+            <span class="tl-time">Sunset</span>
+            <span class="tl-text"><strong>Oia Castle ruins.</strong> You're right here — walk to the Byzantine kastro viewpoint for the famous caldera sunset. Arrive 45 minutes early for a good spot.</span>
+          </li>
+          <li class="tl-item">
+            <span class="tl-time">Dinner</span>
+            <span class="tl-text">
+              The night for a proper splurge:
+              <br><br>
+              <a href="https://maps.google.com/?q=Lauda+Restaurant+Oia+Santorini" target="_blank" class="rest-pill"><span class="dot"></span>Lauda Restaurant</a>
+              <a href="https://maps.google.com/?q=Selene+Restaurant+Fira+Santorini" target="_blank" class="rest-pill"><span class="dot"></span>Selene (Fira)</a>
+              <br>
+              <a href="tel:+302286186696" class="act-pill" style="margin-top:6px"><span class="dot"></span>Reserve Lauda: +30 2286 186696</a>
+            </span>
           </li>
         </ul>
-        <div class="shabbat-note">☽ Shabbat begins Friday July 4 at ~8:30pm Santorini time. Plan a restful day — hotel pool, spa, leisurely meals.</div>
       </div>
     </div>
 
@@ -1234,14 +1302,43 @@
         <ul class="timeline">
           <li class="tl-item">
             <span class="tl-time">All Day</span>
-            <span class="tl-text"><strong>Hotel day.</strong> Private pool, Domes Novos spa, caldera views. Leisurely breakfast, room service, unhurried walks around Oia.</span>
+            <span class="tl-text"><strong>Hotel day at Canaves Epitome.</strong> Infinity pool, spa, caldera views from your terrace, unhurried breakfast, room service, a midday nap. Santorini is most beautiful when you're not rushing anywhere.</span>
           </li>
           <li class="tl-item">
-            <span class="tl-time">Evening</span>
-            <span class="tl-text">Early, relaxed dinner at the hotel or in Oia village. <em>Tomorrow's flight is 6:00am — set an alarm for 3:30–4:00am and arrange an early checkout and transfer tonight.</em></span>
+            <span class="tl-time">Afternoon</span>
+            <span class="tl-text">Gentle walk through Oia village — pick up any last gifts, find a quiet caldera-view café for an afternoon coffee or wine.</span>
+          </li>
+          <li class="tl-item">
+            <span class="tl-time">~8:30 pm</span>
+            <span class="tl-text"><strong>Shabbat begins at sunset.</strong> Dinner at the hotel or in Oia before sundown. Arrange your early checkout and airport transfer tonight — ask Canaves Epitome to schedule a 6:30am car.
+              <br><br>
+              <a href="https://maps.google.com/?q=Petra+Restaurant+Canaves+Epitome+Oia+Santorini" target="_blank" class="rest-pill"><span class="dot"></span>Petra at Canaves Epitome</a>
+            </span>
           </li>
         </ul>
-        <div class="shabbat-note">✈ July 5 departure is 6:00am. Ask Domes Novos about predawn transfer to the airport — arrange this in advance. Shabbat ends at nightfall July 5.</div>
+        <div class="shabbat-note">✈ July 5 flight departs 8:25am. Arrange a 6:30am hotel transfer to JTR airport — about 25–30 min from Oia. Shabbat ends at nightfall on July 5.</div>
+      </div>
+    </div>
+
+    <!-- July 5 -->
+    <div class="day-card">
+      <div class="day-date">
+        <div class="day-num">5</div>
+        <div class="day-month">July</div>
+        <div class="day-weekday">Saturday</div>
+      </div>
+      <div class="day-body">
+        <div class="day-title">Departure — <em>Καλό ταξίδι</em></div>
+        <ul class="timeline">
+          <li class="tl-item">
+            <span class="tl-time">6:30 am</span>
+            <span class="tl-text"><strong>Hotel transfer to JTR Airport.</strong> Last look at the caldera from the car window.</span>
+          </li>
+          <li class="tl-item">
+            <span class="tl-time">8:25 am</span>
+            <span class="tl-text"><strong>Depart Santorini (JTR) → Athens (ATH).</strong> Short connection, then home to Newark.</span>
+          </li>
+        </ul>
       </div>
     </div>
 
@@ -1250,7 +1347,7 @@
 
 <!-- ACTIVITIES TO BOOK -->
 <section class="section" id="activities" style="background: var(--cream); padding-top: 0;">
-  <div class="section-label">Book in Advance</div>
+  <div class="section-label">Booked &amp; Suggested</div>
   <h2 class="section-title">Activities &amp;<br><em>Experiences</em></h2>
 
   <div class="activities-grid">
@@ -1258,19 +1355,17 @@
     <div class="activity-card">
       <div class="activity-header">
         <div class="activity-num">01</div>
-        <div class="activity-tag">Athens · Priority</div>
-        <div class="activity-title">Acropolis Timed Entry + Walking Tour</div>
+        <div class="activity-tag">Athens · June 29 <span style="background:rgba(46,125,50,0.25); color:#a5d6a7; padding: 2px 8px; border-radius: 2px; font-size: 8px;">CONFIRMED</span></div>
+        <div class="activity-title">Acropolis Guided Tour — 10am</div>
       </div>
       <div class="activity-body">
-        <p class="activity-desc">In July, walk-up waits are 45–120 minutes. There are no true "skip the line" tickets — but pre-booking a timed entry slot gets you to the gate in ~15–20 min. Consider adding a guided walking tour for the historical depth.</p>
+        <p class="activity-desc">Your 10am start is the ideal window — beating the midday heat and the worst of the crowds. A guided tour unlocks the history of the Parthenon, Erechtheion, and Propylaea in a way that's genuinely moving. The views of Athens from the rock are extraordinary.</p>
         <div class="activity-meta">
-          <span class="meta-chip">~2.5 hours</span>
-          <span class="meta-chip">Timed entry required</span>
-          <span class="meta-chip">€30/person</span>
-          <span class="meta-chip">Book immediately</span>
+          <span class="meta-chip confirmed">Confirmed · 10:00 am</span>
+          <span class="meta-chip">~2.5–3 hours</span>
+          <span class="meta-chip">June 29</span>
         </div>
-        <a href="https://www.viator.com/tours/Athens/Athens-All-Included-Acropolis-and-Museum-In-a-Cultural-Guided-Walking-Tour/d496-51192P6" target="_blank" class="book-btn">Book on Viator ↗</a>
-        <a href="https://hhticket.gr" target="_blank" class="book-btn secondary">Official Gov't Tickets ↗</a>
+        <span class="book-btn confirmed-btn">Booked ✓</span>
       </div>
     </div>
 
@@ -1278,10 +1373,10 @@
       <div class="activity-header" style="background: linear-gradient(135deg, #1a3a5c 0%, #0d5c8a 100%);">
         <div class="activity-num">02</div>
         <div class="activity-tag">Athens · Optional</div>
-        <div class="activity-title">Acropolis Museum Skip-the-Line</div>
+        <div class="activity-title">Acropolis Museum</div>
       </div>
       <div class="activity-body">
-        <p class="activity-desc">The museum is separately ticketed since April 2025. Pre-booking saves the queue. Consider an audio guide or combo ticket that covers multiple Athens museums.</p>
+        <p class="activity-desc">Separately ticketed since April 2025 — pre-booking saves a queue. One of the finest archaeological museums in Europe, air-conditioned, with the original Parthenon sculptures and a stunning glass floor revealing ancient Athenian streets below your feet.</p>
         <div class="activity-meta">
           <span class="meta-chip">~1.5 hours</span>
           <span class="meta-chip">Air conditioned</span>
@@ -1292,32 +1387,66 @@
     </div>
 
     <div class="activity-card">
-      <div class="activity-header" style="background: linear-gradient(135deg, #8b3a8b 0%, #d4a04a 100%);">
+      <div class="activity-header" style="background: linear-gradient(135deg, #0d6e8a 0%, #1a9bb5 100%);">
         <div class="activity-num">03</div>
-        <div class="activity-tag">Santorini · Highly Recommended</div>
+        <div class="activity-tag">Paros · Recommended</div>
+        <div class="activity-title">Kolymbithres Beach + Naoussa Boat Taxi</div>
+      </div>
+      <div class="activity-body">
+        <p class="activity-desc">Paros's most iconic beach — smooth granite boulders sculpted by wind and sea into arched coves of impossibly clear water. The quickest way in is the 10-minute boat taxi from Naoussa harbor (runs all day, no booking needed). Bring snorkeling gear.</p>
+        <div class="activity-meta">
+          <span class="meta-chip">Half day</span>
+          <span class="meta-chip">Boat taxi from Naoussa</span>
+          <span class="meta-chip">No booking needed</span>
+          <span class="meta-chip">Swim + snorkel</span>
+        </div>
+        <a href="https://maps.google.com/?q=Kolymbithres+Beach+Paros" target="_blank" class="book-btn">View on Maps ↗</a>
+      </div>
+    </div>
+
+    <div class="activity-card">
+      <div class="activity-header" style="background: linear-gradient(135deg, #8b3a8b 0%, #d4a04a 100%);">
+        <div class="activity-num">04</div>
+        <div class="activity-tag">Santorini · July 2 <span style="background:rgba(46,125,50,0.25); color:#a5d6a7; padding: 2px 8px; border-radius: 2px; font-size: 8px;">CONFIRMED</span></div>
         <div class="activity-title">Sunset Catamaran Cruise</div>
       </div>
       <div class="activity-body">
-        <p class="activity-desc">Half-day sailing around the caldera — hot springs, Red Beach, White Beach, snorkeling, onboard BBQ, local wine, sunset from the water. July cruises sell out weeks ahead. The most romantic thing you can do on the island.</p>
+        <p class="activity-desc">Half-day sailing around the caldera — hot springs, Red &amp; White Beaches, snorkeling, onboard BBQ, local wine, and the sunset from the water. Perfectly timed for your arrival day: ferry in at noon, settle in, then straight onto the sea. The most romantic thing on the island.</p>
         <div class="activity-meta">
+          <span class="meta-chip confirmed">Confirmed · July 2</span>
           <span class="meta-chip">~5 hours</span>
-          <span class="meta-chip">Hotel pickup included</span>
           <span class="meta-chip">BBQ + open bar</span>
-          <span class="meta-chip">Free cancellation</span>
         </div>
-        <a href="https://www.viator.com/tours/Santorini/Santorini-Lagoon-560-Sunset-Tour-with-BBQ-and-Drinks/d959-7207P3" target="_blank" class="book-btn">Sunset Cruise (1,300+ reviews) ↗</a>
-        <a href="https://www.viator.com/tours/Santorini/Exclusive/d959-280218P1" target="_blank" class="book-btn secondary" style="display:block; margin: 8px 0 0 0;">Semi-Private Option ↗</a>
+        <span class="book-btn confirmed-btn">Booked ✓</span>
+      </div>
+    </div>
+
+    <div class="activity-card">
+      <div class="activity-header" style="background: linear-gradient(135deg, #4a2060 0%, #8b3a8b 100%);">
+        <div class="activity-num">05</div>
+        <div class="activity-tag">Santorini · Recommended</div>
+        <div class="activity-title">Akrotiri Archaeological Site</div>
+      </div>
+      <div class="activity-body">
+        <p class="activity-desc">The Bronze Age Minoan city buried under 3,600 years of volcanic ash. Multi-story buildings, frescoes, drainage systems — an entire city frozen in time. Far less visited than the Acropolis, genuinely astonishing, and the covered excavation is cool and shaded. No booking required.</p>
+        <div class="activity-meta">
+          <span class="meta-chip">~2 hours</span>
+          <span class="meta-chip">Covered / cool interior</span>
+          <span class="meta-chip">~€12/person</span>
+          <span class="meta-chip">No advance booking needed</span>
+        </div>
+        <a href="https://maps.google.com/?q=Akrotiri+Archaeological+Site+Santorini" target="_blank" class="book-btn">View on Maps ↗</a>
       </div>
     </div>
 
     <div class="activity-card">
       <div class="activity-header" style="background: linear-gradient(135deg, #1a5276 0%, #e8734a 100%);">
-        <div class="activity-num">04</div>
+        <div class="activity-num">06</div>
         <div class="activity-tag">Santorini · Splurge</div>
         <div class="activity-title">Lauda Chef's Table Experience</div>
       </div>
       <div class="activity-body">
-        <p class="activity-desc">The 10-course chef's table with direct caldera views is one of the finest dining experiences in Greece. Unobstructed views of the caldera, Michelin-quality cuisine, outstanding wine pairing. Reserve well in advance — this fills months out in summer.</p>
+        <p class="activity-desc">One of the finest dining experiences in Greece — 10 courses, unobstructed caldera views from Oia's cliffs, Michelin-quality cuisine with outstanding wine pairing. Right around the corner from the Canaves Epitome. Reserve as soon as possible — fills months out in July.</p>
         <div class="activity-meta">
           <span class="meta-chip">~3 hours</span>
           <span class="meta-chip">10 courses + wine pairing</span>
@@ -1335,8 +1464,8 @@
 <div class="rest-section-bg" id="restaurants">
   <div style="max-width: 1100px; margin: 0 auto;">
     <div class="section-label" style="color: var(--gold);">Dining Guide</div>
-    <h2 class="section-title" style="color: var(--white);">Where to Eat —<br><em>Athens &amp; Santorini</em></h2>
-    <p style="color: rgba(245,240,232,0.5); font-size: 13px; margin-top: -32px; margin-bottom: 48px; line-height: 1.7; max-width: 560px;">All recommendations are kosher-safe (vegetarian or fish — no meat at non-kosher restaurants). Strong vegetarian options throughout for your wife. Fish dishes noted where available for you.</p>
+    <h2 class="section-title" style="color: var(--white);">Where to Eat —<br><em>Athens, Paros &amp; Santorini</em></h2>
+    <p style="color: rgba(245,240,232,0.5); font-size: 13px; margin-top: -32px; margin-bottom: 48px; line-height: 1.7; max-width: 560px;">All recommendations are kosher-safe — vegetarian or fish. Greek island cooking is naturally strong for vegetarians, and fresh fish is everywhere on the Cyclades.</p>
     <div class="gold-divider" style="margin: 0 0 48px;"></div>
 
     <div class="rest-city-label">Athens</div>
@@ -1358,8 +1487,8 @@
 
       <a href="https://maps.google.com/?q=Kuzina+Restaurant+Athens" target="_blank" class="rest-card">
         <div class="rest-card-name">Kuzina</div>
-        <div class="rest-card-type">Modern Greek · Terrace · Plaka</div>
-        <div class="rest-card-desc">Creative modern Greek cuisine with a spectacular terrace overlooking the Temple of Hephaestus. Chef-driven dishes with strong vegetarian and fresh seafood options. One of Athens's most beautiful restaurants.</div>
+        <div class="rest-card-type">Modern Greek · Terrace · Thissio</div>
+        <div class="rest-card-desc">Creative modern Greek cuisine with a terrace overlooking the Temple of Hephaestus. Strong vegetarian and fresh seafood options. One of Athens's most beautiful restaurant settings.</div>
         <div class="rest-card-tags">
           <span class="rest-tag">Vegetarian options</span>
           <span class="rest-tag">Seafood</span>
@@ -1373,7 +1502,7 @@
       <a href="https://maps.google.com/?q=Tzitzikas+kai+Mermigas+Athens" target="_blank" class="rest-card">
         <div class="rest-card-name">Tzitzikas &amp; Mermigas</div>
         <div class="rest-card-type">Mezze · Greek Taverna · Monastiraki</div>
-        <div class="rest-card-desc">Beloved mezze restaurant with an excellent vegetarian spread. Smoked aubergine, saganaki, grilled octopus, fresh salads. Generous portions, great value, lively atmosphere. A local staple.</div>
+        <div class="rest-card-desc">Beloved mezze restaurant with an excellent vegetarian spread. Smoked aubergine, saganaki, grilled octopus, fresh salads. Generous portions, great value, lively atmosphere.</div>
         <div class="rest-card-tags">
           <span class="rest-tag">Vegetarian-forward</span>
           <span class="rest-tag">Octopus</span>
@@ -1386,30 +1515,77 @@
 
       <a href="https://maps.google.com/?q=Avocado+Athens+Restaurant" target="_blank" class="rest-card">
         <div class="rest-card-name">Avocado Athens</div>
-        <div class="rest-card-type">Vegetarian / Vegan · Café · Plaka</div>
-        <div class="rest-card-desc">Athens's best vegetarian café — creative plant-based dishes, fresh smoothies, poke bowls, protein-rich mains. Perfect lunch spot for your wife. Near Syntagma and your hotel.</div>
+        <div class="rest-card-type">Vegetarian / Vegan · Café · Syntagma</div>
+        <div class="rest-card-desc">Athens's best vegetarian café — creative plant-based dishes, fresh smoothies, protein-rich mains. Ideal for your wife. Near the Acropolis Museum area and easy to squeeze in after your tour.</div>
         <div class="rest-card-tags">
           <span class="rest-tag">Fully vegetarian</span>
           <span class="rest-tag">Vegan options</span>
           <span class="rest-tag">Café</span>
           <span class="rest-tag">Lunch ideal</span>
         </div>
-        <div class="rest-price">$$ · Near your hotel</div>
+        <div class="rest-price">$$ · Syntagma area</div>
         <span class="rest-card-link">Open in Maps ↗</span>
       </a>
 
-      <a href="https://maps.google.com/?q=falafel+monastiraki+athens" target="_blank" class="rest-card">
-        <div class="rest-card-name">Monastiraki Falafel Spots</div>
-        <div class="rest-card-type">Street Food · Quick Lunch</div>
-        <div class="rest-card-desc">Multiple falafel and street food spots clustered in Monastiraki. Cheap, fast, delicious — perfect for a midday refuel between sites. Your wife can load up on falafel while you grab fish mezze nearby.</div>
+    </div>
+
+    <div class="rest-city-label">Paros</div>
+    <div class="rest-grid">
+
+      <a href="https://maps.google.com/?q=Barbarossa+Naoussa+Paros" target="_blank" class="rest-card">
+        <div class="rest-card-name">Barbarossa</div>
+        <div class="rest-card-type">Traditional Taverna · Harbor · Naoussa</div>
+        <div class="rest-card-desc">The most iconic restaurant in Naoussa — octopus hung to dry outside, fishing nets on the walls, tables right on the harbor. Perfectly grilled fish, outstanding mezze, chargrilled squid. A Cycladic institution. Your wife will love the vegetable mezze spread.</div>
         <div class="rest-card-tags">
-          <span class="rest-tag">Falafel</span>
-          <span class="rest-tag">Street food</span>
-          <span class="rest-tag">Quick</span>
-          <span class="rest-tag">Budget</span>
+          <span class="rest-tag">Fresh fish</span>
+          <span class="rest-tag">Octopus</span>
+          <span class="rest-tag">Harbor views</span>
+          <span class="rest-tag">Iconic</span>
         </div>
-        <div class="rest-price">$ · Monastiraki Square</div>
-        <span class="rest-card-link">Search on Maps ↗</span>
+        <div class="rest-price">$$ · Naoussa harbor</div>
+        <span class="rest-card-link">Open in Maps ↗</span>
+      </a>
+
+      <a href="https://maps.google.com/?q=Levantes+Restaurant+Naoussa+Paros" target="_blank" class="rest-card">
+        <div class="rest-card-name">Levantes</div>
+        <div class="rest-card-type">Asian-Mediterranean Fusion · Naoussa</div>
+        <div class="rest-card-desc">One of Paros's best restaurants — creative fusion of Mediterranean and Asian flavors. Excellent vegetarian dishes, fresh sashimi-style fish, beautiful plating. Popular with foodies from Athens who come specifically for this.</div>
+        <div class="rest-card-tags">
+          <span class="rest-tag">Vegetarian-friendly</span>
+          <span class="rest-tag">Creative cuisine</span>
+          <span class="rest-tag">Romantic</span>
+          <span class="rest-tag">Reserve ahead</span>
+        </div>
+        <div class="rest-price">$$$ · Naoussa</div>
+        <span class="rest-card-link">Open in Maps ↗</span>
+      </a>
+
+      <a href="https://maps.google.com/?q=Tao%27s+Restaurant+Naoussa+Paros" target="_blank" class="rest-card">
+        <div class="rest-card-name">Tao's</div>
+        <div class="rest-card-type">Greek · Garden Setting · Naoussa</div>
+        <div class="rest-card-desc">Charming restaurant set in a walled garden courtyard. Refined Greek cuisine with a creative touch — excellent grilled fish, inventive vegetarian plates, good local wine list. Lovely for a relaxed dinner after a beach day.</div>
+        <div class="rest-card-tags">
+          <span class="rest-tag">Garden setting</span>
+          <span class="rest-tag">Fish + vegetarian</span>
+          <span class="rest-tag">Relaxed</span>
+          <span class="rest-tag">Local wine</span>
+        </div>
+        <div class="rest-price">$$$ · Naoussa</div>
+        <span class="rest-card-link">Open in Maps ↗</span>
+      </a>
+
+      <a href="https://maps.google.com/?q=To+Tamarisko+Parikia+Paros" target="_blank" class="rest-card">
+        <div class="rest-card-name">To Tamarisko</div>
+        <div class="rest-card-type">Traditional Greek · Garden · Parikia</div>
+        <div class="rest-card-desc">A local favorite in Parikia's old town — unpretentious, honest Greek cooking in a jasmine-covered garden. Great for a casual lunch between the church and the kastro. Strong vegetarian starters.</div>
+        <div class="rest-card-tags">
+          <span class="rest-tag">Traditional</span>
+          <span class="rest-tag">Garden dining</span>
+          <span class="rest-tag">Great value</span>
+          <span class="rest-tag">Local</span>
+        </div>
+        <div class="rest-price">$ · Parikia old town</div>
+        <span class="rest-card-link">Open in Maps ↗</span>
       </a>
 
     </div>
@@ -1420,35 +1596,35 @@
       <a href="https://maps.google.com/?q=Lauda+Restaurant+Oia+Santorini" target="_blank" class="rest-card">
         <div class="rest-card-name">Lauda Restaurant</div>
         <div class="rest-card-type">Fine Dining · Tasting Menu · Oia</div>
-        <div class="rest-card-desc">Perched on the Oia cliffs with unobstructed caldera views. The chef's table is 10 courses with wine pairing — Michelin-quality, impeccable service. The most special dinner on the island. Reserve months in advance for summer.</div>
+        <div class="rest-card-desc">Steps from Canaves Epitome — 10 courses on the Oia cliffs with unobstructed caldera views. Michelin-quality, impeccable service, extraordinary wine pairing. The most special dinner on the island. Call as soon as you can — fills up weeks out in July.</div>
         <div class="rest-card-tags">
           <span class="rest-tag">Tasting menu</span>
           <span class="rest-tag">Caldera views</span>
           <span class="rest-tag">Vegetarian adaptable</span>
-          <span class="rest-tag">Honeymoon-worthy</span>
+          <span class="rest-tag">Reserve now</span>
         </div>
         <div class="rest-price">$$$$ · Oia · Reserve: +30 2286 186696</div>
         <span class="rest-card-link">Open in Maps ↗</span>
       </a>
 
-      <a href="https://maps.google.com/?q=Selene+Restaurant+Fira+Santorini" target="_blank" class="rest-card">
-        <div class="rest-card-name">Selene Restaurant</div>
-        <div class="rest-card-type">Fine Dining · Modern Greek · Fira</div>
-        <div class="rest-card-desc">Elegant tasting menu experience in a restored monastery setting. Refined, ingredient-forward cooking rooted in Santorinian tradition. Outstanding service. A romantic anniversary-dinner caliber experience.</div>
+      <a href="https://maps.google.com/?q=Petra+Restaurant+Canaves+Epitome+Santorini" target="_blank" class="rest-card">
+        <div class="rest-card-name">Petra at Canaves Epitome</div>
+        <div class="rest-card-type">Fine Dining · On-Site · Oia Caldera</div>
+        <div class="rest-card-desc">Your hotel's own restaurant, perched directly on the caldera rim. Refined Greek cuisine, exceptional produce, and some of the most dramatic dining views in the world. Perfect for Shabbat evening when you want to stay close to home.</div>
         <div class="rest-card-tags">
-          <span class="rest-tag">Tasting menu</span>
-          <span class="rest-tag">Romantic</span>
-          <span class="rest-tag">Modern Greek</span>
+          <span class="rest-tag">On-site</span>
+          <span class="rest-tag">Caldera views</span>
           <span class="rest-tag">Vegetarian menu</span>
+          <span class="rest-tag">Shabbat ideal</span>
         </div>
-        <div class="rest-price">$$$$ · Fira</div>
+        <div class="rest-price">$$$$ · Canaves Epitome, Oia</div>
         <span class="rest-card-link">Open in Maps ↗</span>
       </a>
 
       <a href="https://maps.google.com/?q=1800+Floga+Restaurant+Oia+Santorini" target="_blank" class="rest-card">
         <div class="rest-card-name">1800-Floga</div>
         <div class="rest-card-type">Greek · Seafood · Oia</div>
-        <div class="rest-card-desc">Elegant and intimate Oia restaurant in a restored captain's house. Standout stuffed calamari, seafood risotto, and grilled octopus. Good pasta and vegetarian risotto options. Beautiful setting for a relaxed dinner.</div>
+        <div class="rest-card-desc">Elegant Oia restaurant in a restored captain's house. Standout stuffed calamari, seafood risotto, grilled octopus. Good pasta and vegetarian risotto options. Beautiful setting for a relaxed post-cruise dinner.</div>
         <div class="rest-card-tags">
           <span class="rest-tag">Seafood</span>
           <span class="rest-tag">Pasta + risotto</span>
@@ -1462,14 +1638,28 @@
       <a href="https://maps.google.com/?q=Pitogyros+Oia+Santorini" target="_blank" class="rest-card">
         <div class="rest-card-name">Pitogyros</div>
         <div class="rest-card-type">Traditional Grill · Casual · Oia</div>
-        <div class="rest-card-desc">The highest-rated casual spot on the island for good reason. Juicy souvlaki, gyros, generous portions, great fries. Veggie gyros available for your wife — you'll love the grilled options. Covered outdoor seating.</div>
+        <div class="rest-card-desc">The highest-rated casual spot on the island. Souvlaki, gyros, generous portions, great fries. Veggie gyros available for your wife. Perfect for a quick lunch or relaxed post-cruise late dinner when you just want something delicious and no-fuss.</div>
         <div class="rest-card-tags">
           <span class="rest-tag">Veggie gyros</span>
           <span class="rest-tag">Casual</span>
           <span class="rest-tag">Best value Santorini</span>
           <span class="rest-tag">Outdoor seating</span>
         </div>
-        <div class="rest-price">$ · Oia · Perfect for lunch</div>
+        <div class="rest-price">$ · Oia · Perfect for lunch or late dinner</div>
+        <span class="rest-card-link">Open in Maps ↗</span>
+      </a>
+
+      <a href="https://maps.google.com/?q=Selene+Restaurant+Fira+Santorini" target="_blank" class="rest-card">
+        <div class="rest-card-name">Selene Restaurant</div>
+        <div class="rest-card-type">Fine Dining · Modern Greek · Fira</div>
+        <div class="rest-card-desc">Elegant tasting menu in a restored monastery setting. Refined, ingredient-forward cooking rooted in Santorinian tradition — local fava, cherry tomatoes, white eggplant. Excellent vegetarian tasting menu option. A good alternative if Lauda is full.</div>
+        <div class="rest-card-tags">
+          <span class="rest-tag">Tasting menu</span>
+          <span class="rest-tag">Vegetarian menu</span>
+          <span class="rest-tag">Modern Greek</span>
+          <span class="rest-tag">Romantic</span>
+        </div>
+        <div class="rest-price">$$$$ · Fira</div>
         <span class="rest-card-link">Open in Maps ↗</span>
       </a>
 
@@ -1488,17 +1678,26 @@
       <div class="hotel-body">
         <div class="hotel-name">Academias Hotel</div>
         <div class="hotel-collection">Autograph Collection · Marriott</div>
-        <div class="hotel-desc">Boutique 68-room hotel in Kolonaki — Athens's most elegant neighborhood. Acropolis views from upper rooms, rooftop bar with stunning night views of the lit Parthenon. An acclaimed Japanese restaurant (Symposium) and exceptional breakfast.</div>
-        <div class="hotel-dates">June 29 – July 1 · 2 nights</div>
+        <div class="hotel-desc">Boutique 68-room hotel in Kolonaki — Athens's most elegant neighborhood. Acropolis views from upper rooms, rooftop bar with stunning night views of the lit Parthenon. Acclaimed Japanese restaurant (Symposium) and exceptional breakfast.</div>
+        <div class="hotel-dates">June 29 · 1 night</div>
+      </div>
+    </div>
+    <div class="hotel-card">
+      <div class="hotel-banner hotel-banner-paros" data-city="Paros"></div>
+      <div class="hotel-body">
+        <div class="hotel-name">The Cosme</div>
+        <div class="hotel-collection">Luxury Resort · Paros</div>
+        <div class="hotel-desc">A beautifully designed luxury retreat on Paros — clean Cycladic architecture, private pool suites, exceptional service, and a serene atmosphere that captures the island's authentic spirit. The perfect base for exploring Naoussa and the island's beaches.</div>
+        <div class="hotel-dates">June 30 – July 2 · 2 nights</div>
       </div>
     </div>
     <div class="hotel-card">
       <div class="hotel-banner hotel-banner-santorini" data-city="Santorini"></div>
       <div class="hotel-body">
-        <div class="hotel-name">Domes Novos Santorini</div>
-        <div class="hotel-collection">Autograph Collection · Marriott</div>
-        <div class="hotel-desc">Hidden gem near Oia — private swim-up suites, spa, exceptional caldera views, intimate atmosphere. Only two years old. Award-winning hospitality. The kind of place that makes you want to never leave.</div>
-        <div class="hotel-dates">July 1 – 5 · 4 nights</div>
+        <div class="hotel-name">Canaves Epitome</div>
+        <div class="hotel-collection">Canaves Oia Collection · Oia</div>
+        <div class="hotel-desc">One of the most celebrated hotels in Santorini — perched on the caldera cliffs of Oia with breathtaking infinity pool views. The flagship of the Canaves collection. Exceptional on-site dining at Petra, impeccable service, and the kind of setting that makes every moment feel cinematic.</div>
+        <div class="hotel-dates">July 2 – 5 · 3 nights</div>
       </div>
     </div>
   </div>
@@ -1511,34 +1710,44 @@
 
   <div class="tips-grid">
     <div class="tip-card">
-      <div class="tip-icon">🎟</div>
-      <div class="tip-title">Book Acropolis Now</div>
-      <div class="tip-text">Timed entry tickets sell out weeks ahead in July. Book immediately at hhticket.gr or Viator. Adult tickets are €30 since April 2025.</div>
+      <div class="tip-icon">⛴</div>
+      <div class="tip-title">Ferry Logistics</div>
+      <div class="tip-text">Blue Star Piraeus–Paros departs 7:30am — leave your Athens hotel by 6:00am for Piraeus port. Paros–Santorini departs 10:35am — be at Parikia port by 10:00am. Print or download your tickets.</div>
+    </div>
+    <div class="tip-card">
+      <div class="tip-icon">🏛</div>
+      <div class="tip-title">Acropolis: Confirmed</div>
+      <div class="tip-text">Your 10am guided tour is the sweet spot — before peak heat and crowds. Wear comfortable shoes and bring water. The Parthenon is more moving in person than any photo prepares you for.</div>
     </div>
     <div class="tip-card">
       <div class="tip-icon">⛵</div>
-      <div class="tip-title">Book the Catamaran</div>
-      <div class="tip-text">July sunset cruises fill up weeks in advance. Free cancellation up to 24 hrs. Book now and cancel later if needed.</div>
+      <div class="tip-title">Sunset Cruise: Confirmed</div>
+      <div class="tip-text">Booked for July 2 — your arrival day in Santorini. Hotel pickup is typically included. The timing works perfectly: ferry in at noon, settle in, then onto the water for sunset.</div>
     </div>
     <div class="tip-card">
       <div class="tip-icon">🕯</div>
       <div class="tip-title">Shabbat Planning</div>
-      <div class="tip-text">Shabbat starts Friday July 4 at ~8:30pm. Wrap up touring by afternoon. July 5 departure at 6am — arrange hotel transfer the night before.</div>
+      <div class="tip-text">Shabbat starts Friday July 4 at ~8:30pm. Use that day for hotel, pool, and spa. Your July 5 departure (8:25am) falls during Shabbat — arrange the 6:30am transfer with Canaves Epitome the night before.</div>
     </div>
     <div class="tip-card">
       <div class="tip-icon">🌡</div>
       <div class="tip-title">July Heat</div>
-      <div class="tip-text">Athens in July averages 95°F. Do outdoor sites before noon. Museums and air conditioning in the afternoon. Santorini has a sea breeze — far more comfortable.</div>
-    </div>
-    <div class="tip-card">
-      <div class="tip-icon">🚌</div>
-      <div class="tip-title">Getting Around</div>
-      <div class="tip-text">Athens: metro + walking (your hotel is well-placed). Santorini: rent an ATV or use taxis — the island is small but hilly.</div>
+      <div class="tip-text">Athens averages 95°F in July — do outdoor sites early. Paros and Santorini have a constant meltemi sea breeze that makes everything far more comfortable. Santorini in July feels like paradise.</div>
     </div>
     <div class="tip-card">
       <div class="tip-icon">🍽</div>
-      <div class="tip-title">Dining Note</div>
-      <div class="tip-text">No meat at non-kosher restaurants. Fish freely available everywhere. Your wife will find excellent vegetarian options — Greek cuisine is naturally veggie-forward.</div>
+      <div class="tip-title">Dining</div>
+      <div class="tip-text">No meat at non-kosher restaurants — fish freely available everywhere on the islands. Greek island cooking is naturally vegetarian-forward: mezze, grilled vegetables, legume dishes, and excellent fresh salads throughout.</div>
+    </div>
+    <div class="tip-card">
+      <div class="tip-icon">🚕</div>
+      <div class="tip-title">Getting Around</div>
+      <div class="tip-text">Athens: metro + taxis (your hotel is well-placed). Paros: rent an ATV or use taxis — the island is small. Santorini: taxis or hotel transfers — the island is compact but steep. Uber-style apps work in Athens.</div>
+    </div>
+    <div class="tip-card">
+      <div class="tip-icon">📞</div>
+      <div class="tip-title">Reserve Lauda Now</div>
+      <div class="tip-text">Lauda Restaurant in Oia is a 5-minute walk from Canaves Epitome and one of the finest meals in Greece. Call +30 2286 186696 as soon as possible — July tables go fast. Ask for a caldera-facing table.</div>
     </div>
   </div>
 </section>
@@ -1548,14 +1757,14 @@
   <div class="footer-title">Καλό ταξίδι</div>
   <div class="footer-sub" style="margin-top: 8px;">Have a beautiful journey</div>
   <div style="width: 40px; height: 1px; background: rgba(201,169,110,0.3); margin: 24px auto;"></div>
-  <div class="footer-sub">June 29 – July 5 · Athens &amp; Santorini</div>
+  <div class="footer-sub">June 29 – July 5 · Athens · Paros · Santorini</div>
 </footer>
 
 <script>
   // TOC active state — drives both floating dots (desktop) and mobile nav strip
   const tocItems = document.querySelectorAll('.toc-item');
   const mobileLinks = document.querySelectorAll('.mobile-nav a');
-  const sections = ['flights','athens','santorini','activities','restaurants','hotels'];
+  const sections = ['travel','athens','paros','santorini','activities','restaurants','hotels'];
 
   function updateTOC() {
     const scrollY = window.scrollY + 120;
